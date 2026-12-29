@@ -35,7 +35,7 @@ Names are relative to the `Sharp` namespace unless an external namespace is give
 |---|---|---|---|
 | 2.1 | Average costs over fixed and random free sets. The binomial weight is expressed by a finite average over subset sizes. | [Slicing](lean/Sharp/Slicing.lean), [Mask](lean/Sharp/Mask.lean) | `expect_influence_slice`, `expect_cost_slice`, `weighted_slicing`, `mask_slicing`, `normalized_slicing` |
 | 2.1 | Input A on a subset of coordinates. | [Subset](lean/Sharp/Subset.lean) | `HasDegree.cost_le` |
-| 2.2 | $M^2\operatorname{AS}\le L_d V\sqrt m$ and the inverse-square ratio estimate. Both use $128d^2$ blocks and $L_d=8A_d\sqrt{128d^2}$. | [Blocks](lean/Sharp/Blocks.lean), [Dominance](lean/Sharp/Dominance.lean) | `balanced_blocks`, `sum_block_variance`, `sum_block_mean_error`, `mean_sq_as`, `large_mean_bound` |
+| 2.2 | $M^2\mathrm{AS}\le L_d V\sqrt m$ and the inverse-square ratio estimate. Both use $128d^2$ blocks and $L_d=8A_d\sqrt{128d^2}$. | [Blocks](lean/Sharp/Blocks.lean), [Dominance](lean/Sharp/Dominance.lean) | `balanced_blocks`, `sum_block_variance`, `sum_block_mean_error`, `mean_sq_as`, `large_mean_bound` |
 | 2.3 | The cost after $N$ rounds is bounded by $NL+G+(1-p)^N A$ on the original cube. Both proofs use $p=1/(32\cdot9^d)$. The predicate for a good restriction cross-multiplies the mean and variance test. | [Lower/TreeStatements](lean/Sharp/Lower/TreeStatements.lean), [Lower/TreeRound](lean/Sharp/Lower/TreeRound.lean), [Lower/TreeBound](lean/Sharp/Lower/TreeBound.lean) | `Good`, `TreeBound`, `tree_round`, `as_split`, `tree_bound` |
 
 ## 3. Multiplicity on the cube

@@ -4,7 +4,7 @@ Shrish Premkrishna · December 29, 2026
 
 [Paper (PDF)](paper/sharp.pdf) · [LaTeX source](paper/sharp.tex) · [Paper and Lean statements](claims.md)
 
-How many edges of the cube can a polynomial cut? On the uniform sign cube let $f=\operatorname{sgn}p$, taking sign $+1$ at zero. Its average sensitivity is the expected number of bits whose reversal changes $f$. Equivalently, it is the number of edges with different endpoint signs divided by $2^{n-1}$.
+How many edges of the cube can a polynomial cut? On the uniform sign cube let $f=\mathrm{sgn}p$, taking sign $+1$ at zero. Its average sensitivity is the expected number of bits whose reversal changes $f$. Equivalently, it is the number of edges with different endpoint signs divided by $2^{n-1}$.
 
 **Theorem.** For every fixed degree $d$, the largest average sensitivity of a polynomial threshold function of degree at most $d$ on $n$ bits is
 
@@ -25,7 +25,7 @@ Independently, [Kim, Maldonado and Wellens](https://arxiv.org/abs/1709.06650) ga
 
 [Kane’s rotation argument](https://arxiv.org/abs/0912.2709) gives the sharp Gaussian surface-area bound $d/\sqrt{2\pi}$. [Kane’s restriction method](https://doi.org/10.1007/s00037-014-0086-z) gives $\sqrt n(\log n)^{O_d(1)}$ on the cube for fixed degree. The induction here refines the [derivative-sign argument of Diakonikolas, Raghavendra, Servedio and Tan](https://arxiv.org/abs/0909.5011). For the indicator of $p\ne0$, [Grebennikov, Theorem 1.7](https://arxiv.org/abs/2610.08708) gives $(\sqrt{2\pi}+O(1/n))d\sqrt n$.
 
-**Input A.** The external estimate is $\operatorname{AS}(\operatorname{sgn}p)\le A_d\sqrt n$. [OpenAI’s preprint dated 25 September 2026](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026/main.pdf) gives $A_d=8d$. [Nikita Lebedev’s December 2026 paper and Lean development](https://github.com/NLebedev/ptf-sensitivity/tree/a03d2eb2a3ac7976c3a63b5fe6e71f836c98d074) give $A_d=5d/\sqrt{2\pi}$. Both papers are unrefereed preprints.
+**Input A.** The external estimate is $\mathrm{AS}(\mathrm{sgn}p)\le A_d\sqrt n$. [OpenAI’s preprint dated 25 September 2026](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026/main.pdf) gives $A_d=8d$. [Nikita Lebedev’s December 2026 paper and Lean development](https://github.com/NLebedev/ptf-sensitivity/tree/a03d2eb2a3ac7976c3a63b5fe6e71f836c98d074) give $A_d=5d/\sqrt{2\pi}$. Both papers are unrefereed preprints.
 
 Other coefficients multiplying $d\sqrt n$ include [3.83](https://zenodo.org/records/23269472) and then [$8/\sqrt{2\pi}$](https://doi.org/10.21203/rs.3.rs-11323154/v1) by Lagdive, Aglave and Damre, $1881/500$ in [Xu’s Lean development](https://zenodo.org/records/24596575) of the October 9 argument, and $6/\sqrt{2\pi}$ by [Niedbala Giraudin](https://hexagonmath.org/pdf/2611.00439v1), formalized by [Max Petersen](https://github.com/mvp593/math/tree/55f332d62d249f4d39a25bc1ff1b1bef1b9c608b).
 
