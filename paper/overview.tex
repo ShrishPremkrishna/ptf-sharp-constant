@@ -1,0 +1,72 @@
+\clearpage
+\section*{Overview of the proof}
+
+The example $p(x)=(\sum_i x_i)^2-1$ on an even number of bits illustrates a
+difficulty. Its sign changes on both sides of the middle layer. Yet after
+division by $n$ the polynomial is within $1/n$ of the square of a normalized
+sum, whose sign is constant. The two crossings merge into a double root.
+They must still be counted.
+
+\step{Random restrictions}
+We follow Kane's method~\cite[Sections~1.2 and~3.1]{KaneC} of restricting to
+coordinate blocks and comparing the mean of a restricted polynomial with
+its standard deviation. If the ratio is $k$, a block induction improves
+Input~A to a cost $O_d(k^{-2}\sqrt n)$ (Lemma~2.2). A recurrence using
+the critical-index method of~\cite{DRST,DSTW,HKM} reduces the remaining
+problem to polynomials with small individual influences.
+Retain each bit with probability $\eta$. We compare the resulting
+polynomial, as a vector of coefficients, with the Gaussian slice
+\[
+ P_z(w)=P(\sqrt{1-\eta}\,z+\sqrt\eta\,w).
+\]
+Here $P$ is the multilinear representative evaluated on Gaussian space.
+The comparison, after Mossel, O'Donnell and Oleszkiewicz~\cite{MOO},
+replaces the random coefficients while keeping the free variables.
+
+\step{Finding a direction}
+We need the exceptional probability to be small compared with $\sqrt\eta$.
+On most slices at a suitable scale the gradient energy concentrates
+in one direction. To see this, follow the gradient along a Gaussian
+rotation. If its direction changes often, a product of two random
+projections has a positive chance of two sign changes on a fixed mesh.
+These extra changes force a gain in the crossing rate on refinement.
+The rate is bounded by Kane's rotation estimate, so some scale gives
+the required concentration (Section~4).
+
+\step{Counting a multiple root on the cube}
+For a sequence close in mean square to $h(\langle a,x\rangle)$, with
+$\|a\|_2=1$ and $\max_i|a_i|\to0$, we prove the upper bound
+\[
+ \limsup\frac{\AS(\sgn p)}{2\sqrt n}
+ \le N(h)=\sum_{r}\operatorname{mult}_r(h)\phi(r),
+\]
+where $r$ runs over the real roots of the nonzero polynomial $h$ and
+$\phi$ is the Gaussian density. We refine the derivative-sign identity and induction of Diakonikolas,
+Raghavendra, Servedio and Tan~\cite[Lemma~6.2 and Theorem~6.4]{DRST}. One derivative
+sign serves a whole class of nearly equal weights. Random exchanges
+control the errors. Near a root of order $j$, the correlation term pays
+for one crossing and the derivative leaves order $j-1$ (Section~3).
+
+\step{Paying for all the roots}
+To separate the crossings, put $\alpha=\sqrt{1+\beta^2}$ and replace
+the slice $q$ by
+\[
+ Q_q(w,w')=\Re q(\alpha w+i\beta w').
+\]
+Rotate $w$ through a small angle $\theta$, holding $w'$ fixed. Divide
+the probability of opposite signs by $\theta\sqrt{2/\pi}$. On a line,
+a phase calculation bounds the limiting quotient below by
+$N(h)-O_d(\sqrt\beta)$, even if several roots are very close.
+On Gaussian slices the average quotient is at most
+$\alpha\sqrt\eta\,d\phi(0)$ by rotation (Section~5).
+Sections~6 and~7 smooth the comparison and transfer it to the cube.
+
+Each edge direction survives the restriction with probability $\eta$,
+while the number of free bits is close to $\eta n$. Thus the cost on
+the original cube, divided by $\sqrt n$, is bounded to leading order by
+\[
+ \frac{2}{\sqrt\eta}\,\alpha\sqrt\eta\,d\phi(0).
+\]
+Section~8 controls the discarded slices. Letting $\alpha$ tend to one
+leaves $2d\phi(0)=d\sqrt{2/\pi}$.
+\clearpage

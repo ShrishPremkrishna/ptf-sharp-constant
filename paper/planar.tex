@@ -1,0 +1,110 @@
+\section{A uniform bound on planar cube polynomials}\label{sec:6}
+
+\begin{lemma}[Passing a one-dimensional approximation to the cube]\label{lem:6.1}
+For every $d$ there is a constant $K_d\ge0$ with the following property.
+Let $0\le\tau\le1$, let $a\in\R^n$ be a unit vector with
+$\max_i|a_i|\le\tau$, let $h$ be a real univariate polynomial of degree
+at most $d$ and let $q$ be multilinear of degree at most $d$ in $n$
+variables. For a scalar Gaussian $G$,
+\[
+ \|q(y)-h(\langle a,y\rangle)\|_{2,\mathrm{cube}}^2
+ \le 2\|q(w)-h(\langle a,w\rangle)\|_{2,\mathrm{Gaussian}}^2
+    +K_d\tau^2\,\E h(G)^2 .
+\]
+\end{lemma}
+\begin{proof}
+For $0\le l\le d$ the Gaussian orthogonal projection of $\mathrm{He}_l(\langle a,w\rangle)$ onto the multilinear subspace is
+\[
+ B_l(w)=l!\sum_{|J|=l}\prod_{i\in J} a_i w_i .
+\]
+Indeed the generating function factors as $\prod_i\exp(t a_i w_i-t^2 a_i^2/2)$ since $\sum a_i^2=1$. Terms with any index above one are orthogonal to the multilinear subspace by Lemma~1.6. By Lemma~1.1 the squared norm of $B_l$ on either space is $l!$ times the probability of no collision in $l$ independent draws from $(a_i^2)$. By the collision bound in the proof of Lemma~3.1,
+\[
+ l!\left(1-\binom l2\tau^2\right)\le \|B_l\|^2\le l!.
+\]
+On the cube the inner product of $B_l$ with
+$\mathrm{He}_l(\langle a,y\rangle)$ equals $\|B_l\|^2$, since the only
+terms of multilinear degree $l$ come from the leading power with all
+indices distinct.
+
+Write $Z=\langle a,y\rangle$. The moment expansion in Lemma~3.1 gives
+\[
+ 0\le\E G^{2j}-\E Z^{2j}
+ \le \frac{(2j)!}{2^j j!}\binom j2\tau^2
+ \qquad(0\le j\le l).
+\]
+Indeed the terms with $j$ distinct indices each used twice already
+contribute the Gaussian moment times the probability of no collision,
+and $\sum_i a_i^4\le\tau^2$. Odd moments vanish. Applying these bounds
+to the fixed polynomial $\mathrm{He}_l^2$ and using Lemma~1.6 gives
+$\E\mathrm{He}_l(Z)^2\le l!+C_l\tau^2$. Subtracting the squared norm of
+$B_l$ therefore gives
+\[
+ \|\mathrm{He}_l(Z)-B_l(y)\|_{2,\mathrm{cube}}^2\le C'_l\tau^2
+\]
+for constants depending only on $l$, with zero error at $l=0$.
+
+Write $h=\sum_{l\le d}c_l\mathrm{He}_l$ and $B=\sum_{l\le d}c_lB_l$.
+By the triangle inequality and Cauchy--Schwarz,
+\[
+ \|h(Z)-B(y)\|_{2,\mathrm{cube}}
+ \le \tau\sum_{l\le d}|c_l|\sqrt{C'_l}
+ \le \tau\left(\sum_{l\le d} C'_l/l!\right)^{1/2}(\E h(G)^2)^{1/2}.
+\]
+Here $\E h(G)^2=\sum_l c_l^2l!$. Since Gaussian orthogonal projection
+fixes $q$ and is a contraction, and the two norms agree on multilinear
+polynomials,
+\[
+ \|q(y)-B(y)\|_{2,\mathrm{cube}}
+ \le \|q(w)-h(\langle a,w\rangle)\|_{2,\mathrm{Gaussian}} .
+\]
+The triangle inequality and $(u+v)^2\le2u^2+2v^2$ prove the claim
+with $K_d=2\sum_{l\le d} C'_l/l!$.
+\end{proof}
+
+\begin{lemma}[Uniform planar estimate]\label{lem:6.2}
+Fix $\xi>0$ and choose $0<\beta\le1$ so small that the error in Lemma~5.3 is at most $\xi$. There exist $\theta,\ell>0$ with $\theta\le1$, $0<\delta,\tau'<1$ and an integer $t_0\ge1$, depending only on $d,\xi,\beta$, such that for every $t\ge t_0$ and every multilinear $q$ of degree at most $d$ on $t$ bits satisfying
+\[
+ q\text{ is }\delta\text{-planar on Gaussian space},\qquad
+ \max_i I_i(q)\le\tau'\|q\|^2,
+\]
+we have
+\[
+ \frac{\AS(\sgn q)}{2\sqrt t}
+ \le\Phi_{\theta,\ell}(q)+2\xi .
+\]
+\end{lemma}
+\begin{proof}
+Try the choices $\theta_j=2^{-j}$, $\ell_j=\theta_j^{4d}$, $\delta_j=\tau'_j=1/j$, $t_{0,j}=j$, for integers $j\ge2$. If each fails take a violating $q_j$ in dimension $t_j\ge j$. It is nonzero, and positive rescaling gives norm one. No subsequence can have variance tending to zero, as then $|M(q_j)|\to1$ and Lemma~2.2 makes the left side tend to zero, contrary to the positive slack. Thus after discarding finitely many indices, $V(q_j)$ is bounded below by a positive number.
+
+By Lemma~4.2 there are unit vectors $a_j$ with $\max_i |(a_j)_i|\to0$ and polynomials $h_j$ of degree at most $d$ with
+\[
+ \|q_j(w)-h_j(\langle a_j,w\rangle)\|\to0
+\]
+on Gaussian space. In fact the maximal squared coordinate is at most $1/(j(1-1/j)V(q_j))$. The Gaussian norms of $h_j$ tend to one. Their $d+1$ Hermite coefficients are bounded by Lemma~1.6, so successive extraction of convergent subsequences of real coefficients gives a polynomial limit $h$ of norm one along a subsequence.
+We keep $j$ as the original index along this subsequence. Since
+$\max_i|(a_j)_i|\to0$ and $\E h_j(G)^2$ is bounded, Lemma~6.1 gives
+$\|q_j(y)-h_j(\langle a_j,y\rangle)\|_{2,\mathrm{cube}}\to0$.
+By Lemma~3.1 each power of the linear form up to order $d$ has bounded
+cube norm. The triangle inequality applied to the coefficient differences
+therefore gives
+\[
+ \|q_j(y)-h(\langle a_j,y\rangle)\|_{2,\mathrm{cube}}\to0 .
+\]
+Applying Lemma~3.7 with this fixed $h$ yields
+\[
+ \limsup_j \AS(\sgn q_j)/(2\sqrt{t_j})\le N(h).
+\]
+
+For every fixed integer $m\ge2$, Lemma~5.1 gives for $j\ge m$
+\[
+ \Phi_{\theta_j,\ell_j}(q_j)
+ \ge R_{\theta_m}^*(q_j)-C_d\theta_j.
+\]
+Here only the unsmoothed rate was compared across angles. At that fixed angle $R_{\theta_m}^*(q_j)\to R_{\theta_m}^*(h)$. Indeed the Gaussian $L^2$ distance of $q_j$ from $h(\langle a_j,w\rangle)$ tends to zero by the coefficient convergence. By Lemma~5.1 the distance of their substituted real parts tends to zero at each endpoint. The comparison polynomial there has a fixed scalar law independent of $j$ with no atom at zero by Lemmas~5.1 and 1.4. For any $s>0$ the chance of sign disagreement is bounded by the chance of its absolute value being at most $s$ plus the chance of a difference greater than $s$. Let $j\to\infty$ and then $s\downarrow0$. A union bound over the two endpoints proves convergence of the rate.
+
+Take the lower limit in $j$ and then let $m\to\infty$. Lemmas~5.4 and 5.3 give
+\[
+ \liminf_j \Phi_{\theta_j,\ell_j}(q_j)\ge N(h)-\xi.
+\]
+The two limits contradict the violation with slack $2\xi$. At least one trial therefore works, proving the uniform assertion.
+\end{proof}

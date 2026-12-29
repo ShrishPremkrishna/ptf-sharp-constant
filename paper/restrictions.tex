@@ -1,0 +1,105 @@
+\section{Slicing, large ratios and a cost recurrence}\label{sec:2}
+
+\begin{lemma}[Exact cost identities]\label{lem:2.1}
+For any sign function $f$ on $m$ bits, any fixed free set $T$ and any $S\subseteq[m]$,
+\[
+ \E_z\AS_{S\cap T}(f_{T,z})
+ =\AS_{S\cap T}(f).
+\]
+If $T$ is random with each inclusion probability $\eta$, the right side averages to $\eta\AS_S(f)$. If inclusions are independent and $m\ge1$, then
+\[
+ \E_{T,z}\frac{\AS(f_{T,z})}{\sqrt{|T|}}
+ =\eta\AS(f)\,\E(1+\operatorname{Bin}(m-1,\eta))^{-1/2}.
+\]
+For $f=\sgn q$, $\deg q\le d$, we also have $\AS_S(f)\le A_d\sqrt{|S|}$.
+\end{lemma}
+\begin{proof}
+For a free coordinate, sampling $z$ and then a uniform free point samples a uniform original point with its flip. Sum the resulting equalities. For the weighted formula condition on inclusion of the given coordinate. The number of others included has the indicated binomial law, and for every fixed set the average cost for that coordinate is unchanged. For the subset bound take $T=S$ and apply Input~A on each restriction.
+\end{proof}
+
+\begin{lemma}[Suppression by a large mean]\label{lem:2.2}
+Let $B_0=128d^2$ and $L_d=8A_d\sqrt{B_0}$. For every polynomial $q$ of degree at most $d$ on $m$ signs,
+\[
+ M(q)^2\AS(\sgn q)\le L_d V(q)\sqrt m.
+\]
+In particular $R(q)\ge k>0$ implies $\AS(\sgn q)\le L_d k^{-2}\sqrt m$, with zero cost for constant polynomials.
+\end{lemma}
+\begin{proof}
+Write $\mu=M(q)$, $V=V(q)$ and $f=\sgn q$. We have $A_d\ge1$ by the one-bit identity function. Induct on $m$. If $\mu=0$ the product bound holds. Otherwise an edge with different signs has an endpoint with $|q-\mu|\ge|\mu|$. Each endpoint is uniform, so the union bound and Chebyshev give $\mu^2\AS(f)\le2mV$. This suffices when $m\le B_0$.
+
+For $m>B_0$ partition the coordinates into $B_0$ blocks $T$ of sizes differing by at most one, each at most $2m/B_0<m$. Set $\nu_T=M(q_{T,z})$, $V_T=V(q_{T,z})$, and $F_T=\AS(f_{T,z})$. By Lemma~2.1, $\AS(f)=\sum_T\E_z F_T$. For each restriction use $\mu^2\le2\nu_T^2+2(\mu-\nu_T)^2$, induction on the term in $\nu_T^2$, and Input~A on the other term. This gives
+\[
+ \mu^2\AS(f)\le\sqrt{2m/B_0}\left(
+ 2L_d\sum_T\E V_T + 2 A_d\sum_T\E(\mu-\nu_T)^2\right).
+\]
+By Lemma~1.1 each nonconstant squared coefficient occurs in the variance sum once per block it meets, at most $d$ times. In the second sum each expectation is at most $V$ by conditional averaging. The right side is at most $\sqrt m\,V(2d L_d\sqrt{2/B_0}+2A_d\sqrt{2B_0})\le L_d V\sqrt m$, since the two coefficients as fractions of $L_d$ are $1/4$ and $\sqrt2/4$. This proves the induction.
+\end{proof}
+
+\begin{lemma}[Cost of successive restrictions]\label{lem:2.3}
+Given $K\ge1$ and $0<\tau<1$, there exist an integer $L\ge1$ and a
+number $0<p\le1$, depending only on $d,K,\tau$, with the following
+property. Call a polynomial $r$ good if $R(r)\ge K$ or
+$I_i(r)\le\tau V(r)$ for every coordinate $i$. On any fixed cube of $n$
+signs let $G\ge0$ bound $\AS(\sgn r)$ for all good polynomials of degree
+at most $d$, and let $A$ bound it for all polynomials of degree at most $d$.
+For each polynomial $q$ of degree at most $d$ on this cube and every
+integer $N\ge0$,
+\[
+ \AS(\sgn q)\le NL+G+(1-p)^N A .
+\]
+\end{lemma}
+\begin{proof}
+Take $p=1/(32\cdot9^d)$. We show that one can fix a set of at most
+$L$ coordinates to uniform values so that the resulting restriction
+is good with probability at least $p$. We regard the restriction as a
+polynomial on all $n$ signs, independent of the fixed coordinates.
+
+For good $q$ take the empty set. Otherwise rescale to variance one by a
+positive factor. This preserves the sign and goodness of every restriction.
+Sort the influences $I_1\ge\cdots\ge I_n$ and let
+$S_i=\sum_{j>i}I_j$ for $0\le i\le n$. Choose $0<b_0<1$ and then $L$
+so that
+\[
+ 4d^2 9^d b_0/\tau^2\le p,\qquad
+ d(1-b_0)^L\le\min(1/2,p/(4K^2)).
+\]
+For $n\le L$ fix all signs, leaving a constant.
+
+Suppose $n>L$ and $I_{i+1}\le b_0 S_i$ for some $0\le i<L$.
+Fix bits $1,\ldots,i$. By Lemma~1.1, the remaining influences $U_j$
+have means $I_j$. Each $U_j$ is a conditional mean of $(D_jq)^2$.
+Jensen's inequality and Lemma~1.2 give $\E U_j^2\le9^d I_j^2$.
+For $U=\sum_{j>i}U_j$, Cauchy--Schwarz on the cross terms gives
+\[
+ \E U^2\le 9^d S_i^2,\qquad
+ \E\sum_{j>i}U_j^2\le9^d b_0 S_i^2 .
+\]
+If $S_i=0$ the restrictions are constant. Otherwise Lemma~1.2 gives
+$\Pr(U\ge S_i/2)\ge 1/(4\cdot9^d)=8p$. By Markov the chance that some
+$U_j$ exceeds $\tau S_i/(2d)$ is at most $4d^2 9^d b_0/\tau^2\le p$.
+On the intersection of the two favorable events the restricted variance
+is at least $S_i/(2d)$ by Lemma~1.1, so the restriction is good.
+
+In the other case $S_{i+1}<(1-b_0)S_i$ for $0\le i<L$. Thus
+$S_L\le d(1-b_0)^L$. Fix bits $1,\ldots,L$. Every term contributing
+to the expected residual variance $\E V'$ meets the free set, so
+Lemma~1.1 gives $\E V'\le S_L$. The restricted mean $M'$ is a polynomial
+of degree at most $d$ in the fixed bits and
+$\E(M')^2=\E q^2-\E V'\ge1-S_L\ge1/2$.
+Applying both estimates of Lemma~1.2 to $M'$ and $(M')^2$ gives
+$\Pr(|M'|\ge1/2)\ge8p$. The chance of $V'>1/(4K^2)$ is at most
+$4K^2 S_L\le p$. On the intersection of the favorable events the
+ratio is at least $K$. This finishes the one-round estimate.
+
+Induct on $N$ simultaneously for all $q$ on the same cube.
+For $N=0$ use the bound by $A$. For $N+1$ the fixed coordinates cost
+at most $L$. By Lemma~2.1 the other contributions average to the
+sensitivities of the restrictions. Each good restriction costs at most
+$G$. On the remaining event, of probability at most $1-p$, induction
+bounds the cost by $G+NL+(1-p)^N A$. Since $A\ge0$ (apply it to a
+constant), the total is at most
+\[
+ L+G+(1-p)\big(NL+(1-p)^N A\big)
+ \le (N+1)L+G+(1-p)^{N+1}A .
+\]
+\end{proof}

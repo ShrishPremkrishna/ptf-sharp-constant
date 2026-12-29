@@ -1,0 +1,52 @@
+\section*{Formalization}
+
+\step{Scope and status}
+The accompanying \code{lean/} directory contains the Lean~4 source.
+The two top-level declarations are in \code{Sharp/Result.lean}
+relative to that directory. On December 29, 2026 a clean build of all 175 modules and
+of the imported dependency passed with Lean 4.33.1. Both declarations
+depend only on the axioms \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}.
+
+\step{The two statements}
+The definitions in \code{Sharp/Statement.lean} use Boolean coordinates,
+interpreted as $+1$ for true and $-1$ for false. The sign of zero is
+positive. The threshold evaluates a real multivariate polynomial on these
+coordinates. Each influence is a uniform expectation of the indicator of
+change, and their sum is \code{Sharp.AS}. There is no multilinearity
+hypothesis on the input. The two formulations of the theorem have separate
+names.
+\begin{itemize}
+\item \code{Sharp.sharp} has conclusion \code{Sharp.SharpBound} at each
+natural number $d$. For every real $\eps>0$, eventually in $n$ both parts
+of the theorem hold, with the upper bound universal over all polynomials
+of total degree at most $d$ and the lower bound witnessed by one such
+polynomial.
+\item The limit statement is \code{Sharp.sharp\_limit}. Its numerator
+is \code{Sharp.peak} applied to $d,n$, defined in the file
+\code{Sharp/Supremum.lean} as the supremum $M_{n,d}$. Dividing by
+$\sqrt n$ gives a sequence tending to $d\sqrt{2/\pi}$. The deduction uses
+nonemptiness, boundedness and the eventual upper and lower estimates.
+\end{itemize}
+
+\step{Inputs and comparison}
+The assembly combines the one-dimensional estimate, Gaussian scale
+selection, smooth transfer and the slice influence estimate. For Input~A
+it imports Nikita Lebedev's Apache-2.0 development~\cite{Lebedev}
+at revision \code{a03d2eb}, without changes. This dependency builds
+on Max Petersen's Lean code~\cite{Petersen}. The file
+\code{Sharp/Coarse.lean} converts the normalization.
+
+The companion \code{claims.md} links the statements to the declarations.
+Proofs of the same estimates may differ. In Lemma~7.3 the paper uses a
+Taylor expansion on coefficient space. The formal proof uses remainders
+along lines and different smooth tests. The formal cutoffs use
+$\|q\|^2+a$ in the normalization, and the formal score test is bounded
+by the unsmoothed crossing rate. Both arguments yield the five
+estimates of Lemma~7.3. Historical comparisons are citations.
+
+\section*{Note on AI assistance}
+AI systems (Anthropic Claude and OpenAI Codex) found the argument, wrote
+the programs and the Lean source, consulted the literature and wrote the
+paper. AI referees checked the argument. No person has checked the
+arguments. The paper has not been peer reviewed.

@@ -1,0 +1,202 @@
+\section{Sensitivity near a polynomial of one linear form}\label{sec:3}
+
+For a nonzero real univariate polynomial $h$ define
+\[
+ N(h)=\sum_{h(r)=0,\ r\in\R}\operatorname{mult}_r(h)\phi(r).
+\]
+The sum is zero for a nonzero constant. Here we prove the cube estimate which keeps track of multiplicity.
+
+\begin{lemma}[Linear forms and a correlation limit]\label{lem:3.1}
+Let $\lambda=\sum_{i=1}^t a_i y_i$ on independent signs. If $\|a\|_2\le1$, then $\E\lambda^{2l}\le (2l)!/(2^l l!)$ for each integer $l\ge1$. For sequences with $\max|a_i|\to0$ and $\|a\|_2=1$ the moments converge to Gaussian moments. If $1/2\le\|a\|_2\le1$ and $\max |a_i|\to0$, the probabilities of all intervals differ by $o(1)$ from those for $\|a\|_2G$, uniformly in the interval and the coefficients at a given upper bound on $\max |a_i|$.
+
+For any unit-norm sequence as above, fixed $r\in\R$, $s_i=\sgn a_i$, and arbitrary $U\subseteq[t]$ varying with the sequence,
+\[
+ \E\left[\sgn(\lambda-r)\frac1{\sqrt t}\sum_{i\in U}s_i y_i\right]
+ =2\phi(r)\frac{\sum_{i\in U}|a_i|}{\sqrt t}+o(1).
+\]
+\end{lemma}
+\begin{proof}
+In the even moment expansion every surviving term has even counts, nonnegative coefficient and a factor one from each sign moment. Replacing the signs by independent Gaussians can only increase each term. If the norm is one, the terms whose indices all occur twice already sum to $(2l)!/(2^l l!)$ times the probability that $l$ independent samples from $(a_i^2)$ are distinct. Their collision probability is at most $\binom l2\max_i a_i^2$. Odd moments vanish by symmetry.
+
+Use the smooth transition
+\[
+ J(x)=\frac{b(x)}{b(x)+b(1-x)},\qquad
+ b(x)=\begin{cases}\exp(-1/x)&x>0,\\0&x\le0.\end{cases}
+\]
+Each derivative of $b$ on $x>0$ is a polynomial in $1/x$ times
+$\exp(-1/x)$ and tends to zero at zero. The denominator is positive,
+so $J$ is smooth. It increases from zero to one on $[0,1]$ and is
+constant on either side. For any scalar $C^3$ test $g$ with bounded third derivative, successive replacement of $y_i$ by $G_i$ changes the expectation by at most
+\[
+ \tfrac16(1+\E|G|^3)\|g'''\|_\infty\sum_i |a_i|^3.
+\]
+Indeed expand about the sum of the other coordinates to order two. The constant, linear and quadratic expectations agree, and the absolute third-order remainder gives this bound. Bracket a half-line indicator by translates of a reflected $J$ with transition width $w$. Their Gaussian expectations differ by at most $4\phi_0 w$ when $\|a\|_2\ge1/2$. The replacement error is at most $C w^{-3}\max|a_i|$. Use $w=(\max|a_i|)^{1/4}$, treating open and closed half-lines with the same brackets. Subtracting the appropriate half-lines proves the interval assertion.
+
+For the correlation, replace the sign by $g_w(x)=2J((x-r+w)/(2w))-1$ at fixed $w>0$. Conditional on all coordinates except $i$, the mean of $y_i g_w(\lambda)$ is half the difference at the two endpoints. Integrating $g_w'$ between them shows that it differs from $a_i$ times the conditional mean of $g_w'(\lambda)$ by at most $2a_i^2\|g_w''\|_\infty$. After summing and dividing by $\sqrt t$ the error tends to zero. The replacement estimate applied to $g_w'$ gives $\E g_w'(\lambda)\to\E g_w'(G)$. This tends to $2\phi(r)$ as $w\downarrow0$ because the nonnegative derivative has integral two and is supported within $w$ of $r$. The sign replacement costs at most $2\Pr(|\lambda-r|\le w)^{1/2}$ by Cauchy--Schwarz, since the normalized sum over $U$ has norm at most one. Its limiting upper bound tends to zero by the interval estimate. Also $\sum_{i\in U}|a_i|/\sqrt t\le1$. These bounds are uniform in $U$.
+\end{proof}
+
+\begin{lemma}[An edge inequality and exchanges]\label{lem:3.2}
+Let $q$ be any multilinear polynomial on signs $u$, $f=\sgn q$, and let $\epsilon$ be any sign function. On an $i$-edge call it a mismatch if $f$ changes, $\epsilon$ is constant there, and $\sgn D_i q\ne\epsilon$. Write $m_i$ for this probability. Then for every subset $U$,
+\[
+ \AS_U(f)\le
+ \E\left[f\epsilon\sum_{i\in U}u_i\right]
+ +\AS_U(\epsilon)+2\sum_{i\in U}m_i.
+\]
+If $\epsilon=\sgn D_k q$, denote these probabilities by $m_i(k)$. Then $m_k(k)=0$, and for $i\ne k$,
+\[
+ m_i(k)\le 2\Pr\{f(u)\ne f(u\text{ with }u_i,u_k\text{ exchanged})\}.
+\]
+\end{lemma}
+\begin{proof}
+On one edge the correlation equals $(f_+\epsilon_+-f_-\epsilon_-)/2$. If neither changes it is zero. If only $f$ changes it is $1$ on agreement and $-1$ on mismatch, since a changing edge has nonzero slope. If only $\epsilon$ changes it is at least $-1$, and if both change it is zero. The two correction terms cover these four cases.
+
+On an $(i,k)$ face with a mismatch in $i$, suppose that $f$ rises from $-1$ to $1$ in $i$. Both $k$ slopes are negative by mismatch, so $f$ is nonincreasing in $u_k$ on both sides. Therefore $f(-,+)=-1$ and $f(+,-)=1$, regardless of which row contained the change. If $f$ falls in $i$, both $k$ slopes are nonnegative, giving $f(-,+)=1$ and $f(+,-)=-1$. This includes zero slopes and positive ties. On each such face at least two of the four points change under exchange, proving the probability inequality. For $i=k$ agreement is automatic on every changing edge.
+\end{proof}
+
+\begin{lemma}[Restrictions with small remaining linear variance]\label{lem:3.3}
+Fix a nonzero real polynomial $h$ of degree at most $d$. For $\mu\in\R$ let $\Delta(\mu)$ be the distance to the nearest complex root of $h$, truncated above at one, with $\Delta=1$ for a constant. Let $E_x$ be the event that $\mu$ is within $x$ of the real part of some complex root of $h$. Consider a sequence of finite experiments indexed by $v$. Conditional on some information, there are at most $M_v\ge1$ free independent signs, a linear form $\lambda=\mu+W$ with $\mu$ fixed and $W$ centered and linear in the free signs, and a degree-at-most-$d$ polynomial $q$ on those signs. Suppose
+\[
+ \E|q-h(\lambda)|^2=o_v(1)
+\]
+in the full experiment. Fix $0<w\le1$ and suppose $\|W\|_{2,\mathrm{free}}\le w$. Write $B$ for the conditional average sensitivity of $\sgn q$ on these signs.
+
+\begin{itemize}
+\item For any fixed $\rho>0$, define $E$ by requiring $\mu$ to be at least $\rho$ from every real root. Then
+\[
+ \E[1_E B]\le (C_{d,h,\rho}w^2+o_v(1))\sqrt{M_v}.
+\]
+\item If $C_0\ge1$ and $\Pr(E_x)\le C_0 x+o_v(1)$ uniformly for $0<x\le1$, then
+\[
+ \E B\le (C_{d,h,C_0} w+o_v(1))\sqrt{M_v}.
+\]
+\end{itemize}
+
+The errors may depend on $w$. The conclusions are uniform over experiments with common bounds on the input errors. The conclusion for $E$ still holds with an extra indicator of any conditioning event on which the free count and variance bounds hold, provided the squared error integrated on that event tends to zero.
+\end{lemma}
+\begin{proof}
+Let $\zeta$ be the conditional norm of $q-h(\lambda)$. The leading coefficient and factorization give $|h(\mu)|\ge c_h\Delta(\mu)^d$ for some $c_h>0$, also for constants. The event $\zeta>c_h w^{d+1}$ has probability $o_v(1)$ for fixed $w$ by Markov, and Input~A pays for it. For $\Delta\ge Lw$, $L\ge1$, expansion of the factors and Lemma~3.1 after scaling give
+\[
+ \frac{\|h(\mu+W)-h(\mu)\|_{2,\mathrm{free}}}{|h(\mu)|}
+ \le \sum_{l=1}^{\deg h}\binom{\deg h}{l}\frac{\|W\|_{2l,\mathrm{free}}^l}{\Delta^l}
+ \le C_d w/\Delta .
+\]
+The remaining relative error is at most $w^{d+1}/\Delta^d\le w/\Delta$. Choose $L$ depending only on $d$ so the sum of the two relative bounds is at most $1/2$. Then the absolute conditional mean is at least $|h(\mu)|/2$ and the conditional sd is at most $C_d |h(\mu)|w/\Delta$. Enlarging $L$ if necessary, Lemma~2.2 bounds $B$ by $C_d(w/\Delta)^2\sqrt{M_v}$. For $\Delta<Lw$ use Input~A.
+
+On $E$ the distance $\Delta$ is bounded below by the minimum of $1,\rho$ and the positive absolute imaginary parts of the nonreal roots, omitting empty lists. This proves the estimate on $E$, including when $Lw$ exceeds that minimum by increasing the constant. For the second assertion, $\Delta\le x<1$ implies $E_x$,
+and for $x\ge1$ we have $C_0 x\ge1$. Pay Input~A below $Lw$, then sum on the intervals $2^l Lw\le\Delta<2^{l+1}Lw$, $l\ge0$. The costs divided by $\sqrt{M_v}$ are bounded by $C_{d,C_0} w2^{-l}+o_v(1)$ using these probability bounds. Only finitely many bins enter for fixed $w$. When $Lw>1$ the entire cost is bounded by $A_d Lw\sqrt{M_v}$. All estimates were local to the indicated events or used only integrated error bounds.
+\end{proof}
+
+\begin{lemma}[Small mismatches within a weight class]\label{lem:3.4}
+Suppose $t=t_v\to\infty$, $\sum_i b_i^2=1$, $b_i\ge0$, $\max b_i\to0$, $\lambda=\sum b_i u_i$ and $\|q_v-h(\lambda)\|\to0$ on the uniform cube, with $\deg q_v,\deg h\le d$ and $h\ne0$ fixed. For any fixed $0<\sigma<1/2$ and any class $C$ of $m\ge2$ coordinates whose weights differ by at most $\sigma/\sqrt t$,
+\[
+ \frac1m\sum_{k\in C}\sum_{i\in C}m_i(k)
+ \le (C_{d,h}\sigma+o_v(1))\sqrt m
+\]
+with errors uniform over such classes for fixed $\sigma$.
+\end{lemma}
+\begin{proof}
+Fix a matching of the class, pairing all coordinates except one if $m$ is odd. Reveal every unpaired coordinate, including those outside the class, and the sum $u_i+u_k$ on each pair. Opposite pairs now have independent uniform orientations. On each such pair the two coordinates equal a fresh sign and its negative in a fixed order. Substitution and multilinearization preserve the degree bound. The centered part $W$ of $\lambda$ in these signs has coefficients $b_i-b_k$ up to sign, so its sd is at most $\sigma$.
+
+Before revealing the sums, the conditional mean $\mu$ as a function of the original signs is the linear form obtained by putting the common weight $(b_i+b_k)/2$ at both positions of every matched pair. This follows from the identical conditional expectations of the two signs given their sum. Its variance is
+\[
+ 1-\tfrac12\sum_{\{i,k\}\ \mathrm{matched}}(b_i-b_k)^2\ge1-\sigma^2,
+\]
+and its maximum weight has not increased. Thus Lemma~3.1 and the bounded density of the comparison Gaussian give $\Pr(E_x)\le C_d x+o_v(1)$ for $0<x\le1$, uniformly in the matching. Indeed it suffices to take intervals of radius $x$ at the real parts of all roots. The integrated squared error is exactly the original squared error because revealing and resampling gives the uniform cube. Lemma~3.3 bounds the expected sensitivity in the orientation signs by $(C_{d,h}\sigma+o_v(1))\sqrt m$.
+
+Let $p_{ik}$ denote the probability of change under exchanging the two signs, including equal signs in the probability space. The last expectation equals the sum of $p_{ik}$ over matched pairs. In a uniform matching with the indicated convention each pair is present with probability $1/(m-1)$ for even $m$, and $1/m$ for odd $m$, by permutation symmetry and the number of pairs. Thus $\sum_{i,k\in C,\ i\ne k}p_{ik}$ over ordered distinct pairs is at most $2m(C_{d,h}\sigma+o_v(1))\sqrt m$. Apply Lemma~3.2 and divide by $m$.
+\end{proof}
+
+\begin{lemma}[Localization and the correlation term]\label{lem:3.5}
+Use the sequences of Lemma~3.4, with no class specified. Fix $0<\kappa<1/2$ and independently retain each bit with probability $\kappa$, writing $T$ for the retained set. Let $\mu=\sum_{i\notin T}b_i u_i$ and $W=\lambda-\mu$. For a sign function $f$ and any window $I\subseteq\R$ that is an interval or finite union of intervals, define
+\[
+ A_I(f,S)=\kappa^{-1}\E_{T,z}
+ [\one_{\mu\in I}\AS_{S\cap T}(f_{T,z})].
+\]
+Here $z$ denotes all signs outside $T$. Write $f_v=\sgn q_v$.
+
+\begin{enumerate}
+\item For any fixed $\rho>0$, if $I$ stays at least $\rho$ from all real roots of $h$, then
+\[
+ \limsup_{v\to\infty} A_I(f_v,S_v)/\sqrt t\le C_{d,h,\rho}\kappa^{1/2}
+\]
+for every sequence of subsets $S_v$.
+\item Suppose $r$ is a root of multiplicity $j\ge1$ and $h,h'$ have no other real zeros in $[r-3\rho,r+3\rho]$. Set $I=[r-\rho,r+\rho]$. If $p_v$ is any sequence with $\|p_v-h'(\lambda)\|\to0$, put $\epsilon_v=\sgn p_v$. For arbitrary subsets $U=U_v$,
+\[
+ \limsup_{v\to\infty}\left\{
+ \frac{1}{\kappa\sqrt t}\E
+ \left[\one_{\mu\in I} f_v\epsilon_v\sum_{i\in U\cap T}u_i\right]
+ -2\phi(r)\frac{\sum_{i\in U} b_i}{\sqrt t}
+ \right\}\le 4\rho^{-2}\sqrt\kappa .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For part 1 the probability that $|T|>2\kappa t$ or $\sum_{i\in T} b_i^2>2\kappa$ tends to zero at fixed $\kappa$. The cardinality has variance at most $\kappa t$, and the second sum has variance at most $\kappa\max b_i^2$. Input~A bounds the exceptional cost by $o_v(\sqrt t)$ before division by fixed $\kappa$. Apply Lemma~3.3 to the other restrictions with $w=\sqrt{2\kappa}$ and $M_v=\lceil 2\kappa t\rceil$. The squared error averaged over restrictions is the original squared error. The main term after division by $\kappa\sqrt t$ is bounded by $C_{d,h,\rho}(2\kappa)\sqrt{2\kappa+1/t}/\kappa$, giving the asserted power.
+
+For part 2, the signs of $q_v$ and $h(\lambda)$ differ with probability tending to zero. To see this, remove intervals of radius $s>0$ about the finitely many real roots. Their total probability has limsup at most $2d\phi_0s$ by Lemma~3.1. On the complement $|h|$ is bounded below by a positive number depending on $s,h$, by factorization. Markov on the squared error and then $s\downarrow0$ give the assertion. Apply the same argument to $p_v$ and the nonzero $h'$, with no removed intervals needed for a nonzero constant.
+
+Write $X=t^{-1/2}\sum_{i\in U\cap T}u_i$. Its second moment is at most $\kappa$. Thus Cauchy--Schwarz permits both sign replacements at cost $o_v(1)$ after division by fixed $\kappa$. For $0<|\lambda-r|<2\rho$ the product of the two limiting signs is $\sgn(\lambda-r)$. Indeed $hh'$ has leading term $jc^2(x-r)^{2j-1}$ at $r$ if $c$ is the Taylor coefficient of order $j$ of $h$, and no other zero there. The probability of $\lambda=r$ tends to zero by Lemma~3.1. On $\mu\in I$ the only other possible error requires $|W|\ge\rho$. Expanding the fourth moment of the independent centered summands $\one_{i\in T}b_i u_i$ gives
+\[
+ \E W^4=\kappa\sum_i b_i^4+6\kappa^2\sum_{i<k}b_i^2b_k^2
+ \le\kappa\max_i b_i^2+3\kappa^2 .
+\]
+The resulting error divided by $\kappa$ has limsup at most $2\sqrt3\,\rho^{-2}\sqrt\kappa\le4\rho^{-2}\sqrt\kappa$ by Markov and Cauchy--Schwarz.
+
+For each fixed $T,z$ the conditional expectation of $\sgn(\lambda-r)X$ is nonnegative. In each coordinate of $U\cap T$ the threshold is nondecreasing since $b_i\ge0$, so the edge difference divided by two is nonnegative. Dropping the window can therefore only increase this expectation. The inclusion indicators are independent of all original signs. Hence
+\[
+ \kappa^{-1}\E[\one_{\mu\in I}\sgn(\lambda-r)X]
+ \le \E\left[\sgn(\lambda-r)t^{-1/2}\sum_{i\in U}u_i\right].
+\]
+Lemma~3.1 proves the result.
+\end{proof}
+
+\begin{lemma}[Local induction on multiplicity]\label{lem:3.6}
+Under the hypotheses of Lemma~3.5, let $r$ have order $j\ge0$ for $h$, with order zero meaning $h(r)\ne0$. Choose $\rho>0$ so that the real zeros of \emph{every nonzero derivative}, including $h$ at order zero, in $[r-3\rho,r+3\rho]$ are confined to $r$. Such a choice exists since there are only finitely many such zeros. Put $I=[r-\rho,r+\rho]$. For every sequence $S=S_v\subseteq[t]$,
+\[
+ \limsup_{\kappa\downarrow0}\limsup_{v\to\infty}
+ \left(\frac{A_I(f_v,S)}{\sqrt t}
+ -2j\phi(r)\frac{\sum_{i\in S}b_i}{\sqrt t}\right)\le0. \tag{3.1}
+\]
+\end{lemma}
+\begin{proof}
+Prove the statement for all sequences and polynomials of the given degree cap by induction on $j$. For order zero use Lemma~3.5(1). Suppose $j\ge1$ and the statement holds at $j-1$. Write $q=q_v$, $E_v=q-h(\lambda)$. Fix $0<b<1/2$, put $\sigma=b^3,\nu=b^6$ and make the following partition before choosing $T$.
+
+\begin{itemize}
+\item At most $b^2t$ weights exceed $1/(b\sqrt t)$. By Lemma~2.1 their cost is at most $A_d b\sqrt t$.
+\item For weights less than $b/\sqrt t$, leave just those coordinates free and fix all others. Then $W$ in Lemma~3.3 has sd at most $b$, and the outside linear form has variance at least $1-b^2$ and maximum coefficient tending to zero. The interval estimate of Lemma~3.1 on the real parts of the roots gives $\Pr(E_x)\le C_d x+o_v(1)$, $0<x\le1$. By Lemmas~3.3 and 2.1 this set of coordinates costs at most $(C_{d,h}b+o_v(1))\sqrt t$.
+\item Partition the remaining weights, in units $1/\sqrt t$, into intervals of width at most $\sigma$. Use half-open intervals and include the final endpoint. There are at most $H=1+\lceil1/(b\sigma)\rceil$ intervals. Drop the classes of size below $\nu t$. Their combined cost is at most $A_d\sqrt{H\nu t}$ by Lemma~2.1.
+\end{itemize}
+
+These global estimates also bound the localized costs for any subset of the dropped coordinates, since ignoring the window gives exactly the global subset cost by Lemma~2.1.
+
+In a remaining class $C$ with $m=|C|\ge\nu t$, each $b_k\ge b/\sqrt t$. Lemma~1.1 gives
+\[
+ \frac1m\sum_{k\in C}\|D_k E_v/b_k\|^2
+ \le d\|E_v\|^2/(b^2\nu)=o_v(1).
+\]
+Here and below derivatives of a cube function mean derivatives of its multilinear representative. Put $L_k=\lambda-b_k u_k$. The derivative of $h(\lambda)$ divided by $b_k$ is the centered difference
+\[
+ \frac{h(L_k+b_k)-h(L_k-b_k)}{2b_k}.
+\]
+It differs from $h'(\lambda)$ in norm by at most $C_h b_k$. Indeed the displayed quotient is the average of $h'(L_k+s)$ over $|s|\le b_k$. Its pointwise difference from $h'(L_k+b_k u_k)$ is at most $2b_k$ times the supremum of $|h''|$ on $[L_k-1,L_k+1]$, bounded there by $C_h(1+|L_k|^d)$ with bounded norm by Lemma~3.1. Thus the class average of $\|D_k q/b_k-h'(\lambda)\|^2$ tends to zero. By Markov choose $k_C$ making this quantity and $\sum_{i\in C}m_i(k_C)$ each at most four times its respective class average. A quantity with zero average vanishes throughout. By Lemma~3.4 the latter sum is at most $(C_{d,h}\sigma+o_v(1))\sqrt m$.
+
+Set $p_C=D_{k_C}q/b_{k_C}$ and $\epsilon_C=\sgn p_C$. These are defined on the whole cube, independently of the later localization. Apply Lemma~3.2 with this sign field on each restriction, to the free edges of $U=S\cap C$. The derivative field is simply restricted even when $k_C\notin T$. The mismatch predicate on any retained edge is the original predicate for that edge. Its localized cost before the factor two is at most $\sum_{i\in C}m_i(k_C)$ by dropping the window and averaging inclusion of the edge. The field's own localized cost is $A_I(\epsilon_C,U)$. The induction hypothesis applies to the whole sequence $p_C$ because it approximates $h'(\lambda)$ in norm, $h'$ has order $j-1$ at $r$, and the same $\rho$ works for all its derivatives. This application takes the two limits in (3.1). It contributes at most $2(j-1)\phi(r)\sum_{i\in U} b_i/\sqrt t$ in the sense of (3.1). The correlation term contributes another $2\phi(r)\sum_{i\in U}b_i/\sqrt t$ by Lemma~3.5(2), since its error tends to zero as $\kappa\downarrow0$.
+
+There are at most $H$ labels, independent of $v$ at fixed $b$. For any label absent on some indices take $U=\varnothing$ and $p_C=h'(\lambda)$ there. This makes the two limit assertions valid along the entire sequence for each label. Summing these finitely many upper bounds uses $\sum_C\sqrt{|C|}\le\sqrt{Ht}$. The target terms for discarded coordinates are nonnegative. The left side of (3.1) is therefore at most
+\[
+ C_{d,h}\big(b+\sqrt{H\nu}+\sigma\sqrt H\big).
+\]
+Since $H=O(b^{-4})$, the bound tends to zero with $b$. This proves the induction.
+\end{proof}
+
+\begin{lemma}[The one-dimensional bound]\label{lem:3.7}
+Let $t_v\to\infty$, $a=a^{(v)}$ be unit vectors with $\max_i|a_i|\to0$, $h\ne0$ a fixed real polynomial of degree at most $d$, and $q_v$ cube polynomials of degree at most $d$. If
+\[
+ \|q_v-h(\langle a,y\rangle)\|\to0,
+ \qquad\text{then}\qquad
+ \limsup_v\AS(\sgn q_v)/\sqrt{t_v}\le 2N(h).
+\]
+\end{lemma}
+\begin{proof}
+Reflect signs by $u_i=\sgn(a_i)y_i$ to use $b_i=|a_i|$. This preserves every coordinate cost. Take disjoint windows about all real roots with radii satisfying Lemma~3.6, and their complement. By Lemma~2.1 the sum of the localized costs equals the original cost for every $\kappa$. Apply Lemma~3.6 with $S=[t]$ on each window and Lemma~3.5(1) on the complement with the minimum radius. If there are no roots the latter applies everywhere with $\rho=1$. Taking the two successive upper limits and using $\sum b_i\le\sqrt t$ proves the claim.
+\end{proof}

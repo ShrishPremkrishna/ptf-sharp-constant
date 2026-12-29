@@ -1,0 +1,19 @@
+\section*{Conventions}
+
+All polynomials have real coefficients unless a complex argument is explicitly indicated. On the uniform cube $\{-1,1\}^n$ we use the multilinear representative obtained by reducing $x_i^2$ to $1$. This reduction never raises total degree. We use this representative before evaluating a cube polynomial on a Gaussian vector. A polynomial originally on Gaussian space is kept as given.
+
+Write $\sgn(u)=1$ for $u\ge0$ and $-1$ for $u<0$. In particular the zero polynomial has constant positive sign. For $S\subseteq[n]=\{1,\ldots,n\}$ write
+\[
+ \AS_S(f)=\sum_{i\in S}\Pr\{f(x)\ne f(x^{\oplus i})\},
+ \qquad \AS(f)=\AS_{[n]}(f).
+\]
+On a cube of dimension zero the cost is zero. Expressions of the form $\AS/\sqrt n$ are defined as zero there. A sign variable is uniform on $\{-1,1\}$ unless stated otherwise.
+
+Use $\|q\|=(\E q^2)^{1/2}$ on the specified probability space, $M(q)=\E q$, $V(q)=\Var q$, and
+\[
+ R(q)=|M(q)|/\sqrt{V(q)}\quad(V(q)>0),\qquad R(q)=+\infty\quad(V(q)=0).
+\]
+This includes $R(0)=+\infty$. We never divide by the norm of the zero polynomial. Vector lengths are Euclidean. A Gaussian vector without further qualification has independent coordinates with density $\phi$ below. Fresh random variables are independent of the ones already specified. Set
+\[
+ \phi(x)=(2\pi)^{-1/2}e^{-x^2/2},\qquad \phi_0=\phi(0),\qquad c_* =2\phi_0=\sqrt{2/\pi}.
+\]

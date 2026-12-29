@@ -1,0 +1,48 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=.89in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb,booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Average sensitivity of polynomial threshold functions at fixed degree},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\newtheorem*{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newcommand{\step}[1]{\subsection*{#1}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\AS}{AS}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\eps}{\varepsilon}
+\title[Average sensitivity at fixed degree]{Average sensitivity of polynomial threshold functions\\ at fixed degree}
+\author{Shrish Premkrishna}
+\date{December 29, 2026}
+\subjclass[2020]{Primary 06E30; Secondary 60E15, 60G50, 68Q17}
+\keywords{polynomial threshold function, average sensitivity, total influence, Boolean cube, Gaussian noise sensitivity}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every fixed degree $d$, the largest average sensitivity of a polynomial threshold function of degree at most $d$ on $n$ bits is $(d\sqrt{2/\pi}+o_d(1))\sqrt n$ as $n\to\infty$. This settles the leading constant at fixed degree and proves the upper bound of Chapman's Conjecture~4.1 in that limit. The proof uses the $O_d(\sqrt n)$ bound from unrefereed preprints by OpenAI and Lebedev. At a suitable scale most Gaussian restrictions are close to polynomials of one linear form. For the corresponding cube restrictions we bound sensitivity by counting real roots with multiplicity. A small imaginary displacement makes this count accessible to a Gaussian rotation argument. AI systems found the argument and wrote the paper. AI referees have checked the argument. No person has checked it, and it has not been peer reviewed.
+\end{abstract}
+\maketitle
+\input{introduction}
+\input{conventions}
+\input{overview}
+\input{parameters}
+\input{elementary}
+\input{restrictions}
+\input{multiplicity}
+\input{slices}
+\input{crossings}
+\input{planar}
+\input{transfer}
+\input{assembly}
+\input{conclusion}
+\input{references}
+\end{document}

@@ -1,0 +1,240 @@
+\section{Gaussian slices and choice of scale}\label{sec:4}
+
+For a real polynomial $P$ on $\R^n$ and $0<\eta<1$, define
+\[
+ P_z(w)=P(\sqrt{1-\eta}\,z+\sqrt\eta\,w),
+\]
+with $z,w$ independent Gaussians. All slice norms and derivatives in this section are in $w$. Define the symmetric positive semidefinite matrix
+\[
+ \Gamma(q)=\E_w \nabla q(w)\nabla q(w)^{\mathsf T}.
+\]
+For $0<\delta<1$ call $q$ \emph{$\delta$-planar} if
+\[
+ \tr(\Gamma(q)^2)\ge(1-\delta)(\tr\Gamma(q))^2.
+\]
+Constants are planar by definition. The term refers to concentration of gradient energy in one direction.
+
+\begin{lemma}[Probability of a bounded ratio]\label{lem:4.1}
+For every $n$, $P$ of degree at most $d$, $0<\eta<1$ and $k\ge1$,
+\[
+ \Pr_z\{R(P_z)\le k\}\le C_d k\sqrt\eta .
+\]
+\end{lemma}
+\begin{proof}
+Constants need no estimate. For nonconstant $P$, each slice is nonconstant, and
+\[
+ A(z)=M(P_z)^2-k^2 V(P_z)
+\]
+is a real polynomial of degree at most $2d$ by expanding and integrating coefficients. Set $B=C k^2$ with $C$ a sufficiently large degree-dependent constant specified below. If $B\eta>1/2$ the conclusion follows from probability at most one. Otherwise, for fixed $z$ and fresh Gaussian $g$, put $z'=\sqrt{1-B\eta}\,z+\sqrt{B\eta}\,g$. The argument of $P$ for $P_{z'}$ is
+\[
+ c z+s(\sqrt{1-\ell}\,g+\sqrt\ell\,w),\quad
+ c=\sqrt{(1-\eta)(1-B\eta)},\quad s^2=\eta+(1-\eta)B\eta,\quad
+ \ell=\eta/s^2\le 1/B .
+\]
+The last inequality follows from $B\eta\le1$. Write $F(x)=P(cz+sx)$ and $V=V(F)>0$. Lemma~1.6, followed by subtracting the variance of the conditional mean from the full variance, gives
+\[
+ \Var_g M(P_{z'})=\sum_{l\ge1}(1-\ell)^l\|F_l\|^2
+ \ge(1-\ell)^d V,\qquad
+ \E_g V(P_{z'})\le d\ell V .
+\]
+Choose $C\ge 2d$ so $(1-\ell)^d\ge1/2$. By Lemma~1.2, the square of the random slice mean is at least $V/4$ with probability at least $p=1/(4\cdot9^d)$. With probability at least $1-p/2$ the slice variance is at most $2dV/(pB)$. Take $C>8d/p$ as well. On the intersection $A(z')>0$, with probability at least $p/2$ for every $z$.
+
+Thus $A$ is not the zero polynomial and its ties have probability zero. For Gaussian $z$, the pair $(z,z')$ has angle $\arcsin\sqrt{B\eta}$. Lemma~1.5 yields
+\[
+ (p/2)\Pr(A(z)\le0)
+ \le \Pr(\sgn A(z)\ne\sgn A(z'))
+ \le (2d/\pi)\arcsin\sqrt{B\eta}\le C_d k\sqrt\eta ,
+\]
+as desired after absorbing $2/p$.
+\end{proof}
+
+\begin{lemma}[Approximation in one direction]\label{lem:4.2}
+For every nonconstant $\delta$-planar $q$ of degree at most $d$, there are a unit eigenvector $a$ of $\Gamma(q)$ with eigenvalue $\lambda_1$ and a univariate polynomial $h$ of degree at most $d$ with
+\[
+ \lambda_1\ge (1-\delta)V(q),\qquad
+ \|q-h(\langle a,w\rangle)\|^2\le d\delta V(q).
+\]
+If $q$ is multilinear, then $\lambda_1 a_i^2\le I_i(q)$ for every $i$.
+\end{lemma}
+\begin{proof}
+Take $\lambda_1$ to be the largest eigenvalue and $a$ a corresponding unit eigenvector. The sum of squared eigenvalues is at most $\lambda_1\tr\Gamma$. Thus $\lambda_1\ge(1-\delta)\tr\Gamma$, and the trace lies between $V(q)$ and $dV(q)$ by Lemma~1.6. Rotate coordinates so $a$ is the initial basis vector. Expand in the Hermite basis and retain exactly the terms with no positive index outside coordinate one. They form $h$. Every omitted term contributes at least its squared norm to the sum of squared derivative norms transverse to coordinate one, by the derivative formula in Lemma~1.6. This sum is $\tr\Gamma-\lambda_1\le d\delta V(q)$. Finally $\Gamma-\lambda_1 aa^{\mathsf T}$ is positive semidefinite, and its original diagonal entries are $I_i(q)-\lambda_1 a_i^2$ for multilinear $q$.
+\end{proof}
+
+\begin{lemma}[Detection by two gradients]\label{lem:4.3}
+Fix $0<\delta<1$ and a nonconstant $P$ of degree at most $d$. Call a pair of points bad if their gradients are nonzero and the squared sine of the angle between the gradients is at least $\delta/2$. For the stationary Gaussian arc $x_u=X\cos u+Y\sin u$ let $F(t)$ be the probability that $(x_0,x_t)$ is bad. Then there is a constant $C_d>0$ depending only on $d$ such that for $0<\eta<1$,
+\[
+ \Pr_z(P_z\ \text{is not }\delta\text{-planar})
+ \le \frac{C_d}{\delta^2} F(\arccos(1-\eta)).
+\]
+\end{lemma}
+\begin{proof}
+For a fixed slice put $G=\nabla P_z(w)$ and $G'=\nabla P_z(w')$ for independent $w,w'$. Write $T=\tr\Gamma(P_z)>0$ and $U=\|G\|^2\|G'\|^2$. Independence gives $\E U=T^2$ and expansion gives $\E(G\cdot G')^2=\tr(\Gamma(P_z)^2)$. On a nonplanar slice $\E[U-(G\cdot G')^2]\ge\delta T^2$. Off the bad event the contribution is at most $\delta T^2/2$. Lemma~1.2 applied to each component of $G$ and Cauchy--Schwarz on each product of squares give $\E\|G\|^4\le9^d T^2$, hence $\E U^2\le81^dT^4$. Cauchy--Schwarz on the bad event gives probability at least $\delta^2/(4\cdot81^d)$. The gradients in the slice are the original gradients times $\sqrt\eta$, and averaging in $z$ gives two standard Gaussian arguments with cross-covariance $(1-\eta)I$. This is the joint law of the indicated arc pair. Thus $F(\arccos(1-\eta))$ is at least $\delta^2/(4\cdot81^d)$ times the probability of a nonplanar slice, proving the bound.
+\end{proof}
+
+For the next two lemmas take $P,\delta,x_u,F$ as in Lemma~4.3. Let $m=d-1$ and put
+\[
+ k=2m+1,\qquad B=2k,\qquad \rho=\sqrt{\delta/2},\qquad r=\rho/2.
+\]
+Let $L\ge k$ be any odd integer. We use one grid of $2L$ intervals to count pairs of points half an arc apart, and another of $B$ intervals to count sign changes. Write $b(u)=\nabla P(x_u)$. Each component is a trigonometric polynomial of degree at most $m$, by expansion in $e^{iu}$ and $e^{-iu}$. For nonzero vectors put
+\[
+ D(a,b)=\sqrt{1-\frac{(a\cdot b)^2}{\|a\|^2\|b\|^2}}.
+\]
+In these terms a pair is bad if both gradients are nonzero and their distance $D$ is at least $\rho$. With $G$ a scalar Gaussian set
+\[
+ p(s)=\Pr(0<G<s)\Pr(1<G<2)\quad(0<s\le1),\qquad C_{m,\delta}=\frac{m}{\pi p(\rho)}.
+\]
+The constant $C_{m,\delta}$ is independent of $L$.
+
+\begin{lemma}[Counting bad pairs at half the arc length]\label{lem:4.4}
+For $0<t\le1$ take nodes $u_j=jt/(2L)$, $0\le j\le 2L$. Let $N$ count the bad pairs
+\[
+ (b(u_j),b(u_{j+L})),\qquad 0\le j<L .
+\]
+Then
+\[
+ \E N=L F(t/2),\qquad
+ \Pr(N>0)\le \frac{mt}{\pi p(\rho)}. \tag{4.1}
+\]
+\end{lemma}
+\begin{proof}
+We record a projection estimate. For fixed nonzero $a,b$ with $D(a,b)\ge s>0$ and a Gaussian vector $v$, each of the events
+\[
+ \sgn(v\cdot a)\sgn(v\cdot b)=1,\qquad
+ \sgn(v\cdot a)\sgn(v\cdot b)=-1
+\]
+has probability at least $p(s)$.
+
+Indeed, write $a/\|a\|=e$ and $b/\|b\|=\lambda e+\gamma f$ where $f$ is a unit vector perpendicular to $e$, $|\lambda|\le1$ and $\gamma=D(a,b)\ge s$. The two projections $v\cdot e,v\cdot f$ are independent scalar Gaussians by orthogonal invariance. On $0<v\cdot e<s$, the term $\lambda v\cdot e$ has magnitude less than $s$. Taking $1<v\cdot f<2$ forces a positive projection of $b$, and taking $-2<v\cdot f<-1$ forces a negative one. Each joint event has probability $p(s)$.
+
+Each lag is $t/2$, so the expectation follows by stationarity and linearity. The index sets $\{j,j+L\}$ are pairwise disjoint and partition the nodes indexed by $0,\ldots,2L-1$. The endpoint $u_{2L}$ is used only for the adjacent count in this proof. The pair indicators need not be independent.
+
+For a fresh Gaussian vector $v$, count adjacent changes of $\sgn(v\cdot b(u_j))$ over all $2L$ intervals. Conditional on $X,Y$ with $N>0$, choose the least witnessing index. By the projection estimate the signs on that pair differ with probability at least $p(\rho)$. A sequence with different endpoint signs has some adjacent change between them. Hence the conditional expected count is at least $p(\rho)\one_{N>0}$.
+
+Conversely fix $v$. The function $x\mapsto v\cdot\nabla P(x)$ is a polynomial of degree at most $m$. Lemma~1.5 and stationarity bound each adjacent disagreement probability by $mt/(2L\pi)$, including the case of an identically zero polynomial. Summing and averaging in $v$ gives the upper bound $mt/\pi$ for the expected count. Combining the two estimates proves (4.1).
+\end{proof}
+
+\begin{lemma}[The finite-grid inequality]\label{lem:4.5}
+With two further Gaussian vectors $v_1,v_2$ and $0<s\le1$ define
+\[
+ g_v(x)=\sgn\big((v_1\cdot\nabla P(x))(v_2\cdot\nabla P(x))\big),
+ \qquad
+ S(s)=\frac{\Pr\{g_v(x_0)\ne g_v(x_s)\}}{s}.
+\]
+The probability in $S$ averages over $X,Y,v_1,v_2$ with the \emph{same} $v_1,v_2$ at both points.
+
+Set
+\[
+ H(q)=k(\pi q/2)^{2m}\quad(q\ge1),\qquad
+ \sigma=\frac{r}{H(2L)H(B)},\qquad c_{m,\delta,L}=p(\sigma)^2>0 .
+\]
+For every $0<t\le1$, the increment $S(t/B)-S(t)$ is nonnegative and
+\[
+ F(t/2)\le\frac{2m}{L}C_{m,\delta}\,t+
+ \frac{t}{c_{m,\delta,L}}\big(S(t/B)-S(t)\big). \tag{4.2}
+\]
+\end{lemma}
+\begin{proof}
+\emph{Two transverse nodes.} Let $N$ be the count in Lemma~4.4 at this $t$. Take the second mesh $w_i=it/B$, $0\le i\le B$. Given $X,Y$ with $N\ge k$ and $b(t/2)\ne0$, there exist indices $i_-<k<i_+$ with nonzero values satisfying
+\[
+ D(b(w_{i_-}),b(t/2))\ge\sigma,\qquad
+ D(b(w_{i_+}),b(t/2))\ge\sigma . \tag{4.3}
+\]
+
+To show this, write $\Pi$ for orthogonal projection onto the complement of the line through $b(t/2)$. The distance $D$ satisfies the triangle inequality on nonzero vectors. Indeed for the orthogonal projection $E_a=aa^{\mathsf T}/\|a\|^2$ onto the line through $a$, expanding the sum of squared matrix entries gives
+\[
+ \|E_a-E_b\|_{\mathrm F}^2=2-2(a\cdot b)^2/(\|a\|^2\|b\|^2)=2D(a,b)^2.
+\]
+The Frobenius norm is the Euclidean norm of those entries. Thus each bad pair supplies a nonzero endpoint $b(u_j)$ with
+\[
+ \|\Pi b(u_j)\|\ge r\|b(u_j)\|,
+\]
+since at least one of its two distances to the midpoint line is at least $\rho/2$. Choose one such endpoint from each of $k$ distinct bad pairs. The $k$ chosen nodes are distinct by disjointness and their mutual spacing is at least $t/(2L)$. In particular the midpoint, whose transverse part is zero, cannot be selected.
+
+Let $Z>0$ be the largest norm of these $k$ selected values. By the interpolation inequality of Lemma~1.3 at these nodes with spacing parameter $1/(2L)$, every second-mesh value has norm at most $H(2L)Z$. At a selected node attaining $Z$, the transverse part has norm at least $rZ$.
+
+There are exactly $k$ second-mesh nodes strictly left of $w_k=t/2$, indexed by $0,\ldots,k-1$, and exactly $k$ strictly right, indexed by $k+1,\ldots,2k$. On each side their spacing is $t/B$. Interpolate the vector polynomial $\Pi b$ from the left nodes to the selected node attaining $Z$. Lemma~1.3 bounds its transverse norm there by $H(B)$ times the largest transverse norm among the left nodes. Interpolating from the right nodes yields the same bound with the right maximum. Hence each side has a node of transverse norm at least $rZ/H(B)$. These values are nonzero, and division by the upper bound $H(2L)Z$ for their full norms proves (4.3).
+
+All choices can be made by least index in finite lists. The grids may share nodes, including the midpoint. Interpolation requires separation only within a single list of interpolation nodes. A point at which the interpolant is evaluated can itself be one of those nodes.
+
+\emph{Two projections sharing a midpoint.} Suppose $(A_1,A_2)$ takes values in $\{-1,1\}^2$ and each of the two signs has probability at least $p>0$ in each marginal. Let $(A'_1,A'_2)$ be an independent copy. Then
+\[
+ \Pr(A'_1=-A_1,\ A'_2=-A_2)\ge p^2/2 .
+\]
+
+Indeed, in the two-by-two probability table choose a cell of mass at least $1/4$. If its diagonally opposite cell has mass at least $p/2$, the two orders of this diagonal contribute at least $p/4\ge p^2/2$, since $p\le1/2$. Otherwise, the other cell in the row of the opposite cell and the other cell in its column each have mass at least $p/2$ by the marginal bounds. These two cells are diagonally opposite and contribute at least $2(p/2)^2$. No independence between $A_1$ and $A_2$ is required.
+
+\emph{Expected excess.} For the product sign field in the statement, write $g_i=g_v(x_{w_i})$ and define
+\[
+ E_B=\sum_{i=0}^{B-1}\one_{g_i\ne g_{i+1}}-\one_{g_0\ne g_B}.
+\]
+Then
+\[
+ t\big(S(t/B)-S(t)\big)=\E E_B
+ \ge c_{m,\delta,L}\Pr(N\ge k). \tag{4.4}
+\]
+
+Since $P$ is nonconstant, some partial derivative is not identically zero. The midpoint $x_{t/2}$ is Gaussian, so $b(t/2)\ne0$ almost surely by Lemma~1.4 for a nonconstant derivative, or directly for a nonzero constant derivative. Condition on $X,Y$ in this full-probability event.
+
+On $N\ge k$, choose the two nodes from (4.3). Write $a_-,a_0,a_+$ for their gradient values and the middle value, ordered from left to right. For one Gaussian vector $v$ let
+\[
+ A_-=\sgn(v\cdot a_-)\sgn(v\cdot a_0),
+ \qquad
+ A_+=\sgn(v\cdot a_+)\sgn(v\cdot a_0).
+\]
+By (4.3) and the projection estimate in Lemma~4.4, each marginal gives both signs probability at least $p(\sigma)$. The two projection vectors $v_1,v_2$ give independent copies of the pair $(A_-,A_+)$. Each of the six projections at these three nodes is nonzero almost surely, since the three fixed vectors are nonzero. Consequently the product signs at the left and middle nodes differ exactly when the two copies have opposite $A_-$ entries, outside a null event. The same equivalence holds for the middle and right nodes and $A_+$. By the two-by-two table estimate, both differences occur together with probability at least $p(\sigma)^2/2$.
+
+On that event there is a change on each of the two disjoint sets of mesh intervals between the three ordered nodes. On every sign sequence the full count is nonnegative and its parity is the endpoint disagreement indicator, because a sign reverses at each change. Thus $E_B\ge0$ always and $E_B\ge2$ on the indicated event. This remains true if a projection vanishes elsewhere on the mesh. The conditional expectation is at least $p(\sigma)^2 \one_{N\ge k}$.
+
+By stationarity each pair of neighbors in this mesh disagrees with probability $(t/B)S(t/B)$. The endpoints disagree with probability $tS(t)$. Taking expectations proves (4.4).
+
+Pointwise, since $0\le N\le L$ is integer and $k=2m+1$,
+\[
+ N\le 2m\,\one_{N>0}+L\,\one_{N\ge k}.
+\]
+Take expectations, divide by $L$, and use (4.1) and (4.4). Since $m/(\pi p(\rho))=C_{m,\delta}$, this gives (4.2). Only $B$ appears in the scale ratio of $S$. In particular, the sign count on the $2L$ intervals in Lemma~4.4 never enters the telescoping sum.
+\end{proof}
+
+\begin{lemma}[A scale with few nonplanar slices]\label{lem:4.6}
+For every $0<\delta,e<1$ there is $\eta_0=\eta_0(d,\delta,e)>0$ such that for every dimension and every real polynomial $P$ of degree at most $d$ some $\eta\in[\eta_0,e]$ satisfies
+\[
+ \Pr_z\{P_z\ \text{is not }\delta\text{-planar}\}\le e\sqrt\eta .
+\]
+\end{lemma}
+\begin{proof}
+Constants and linear polynomials have gradient matrix of rank at most one on every slice and may use any admissible scale. Fix $m=d-1$, $k,B,\rho,r$ as above. Put $K=C_d/\delta^2$, the factor in Lemma~4.3, so for nonconstant $P$ the nonplanar probability is at most $K F(\arccos(1-\eta))$. Put $a=1/(\sqrt2\pi)$.
+
+\begin{enumerate}
+\item Choose an odd integer $L\ge k$ so large that
+\[
+ \frac{K}{a}\frac{2m}{L}C_{m,\delta}\le e/2.
+\]
+This is possible because $C_{m,\delta}$ is independent of $L$.
+\item With this $L$, fix $c=c_{m,\delta,L}>0$. Choose an integer $M\ge1$ so large that
+\[
+ \frac{K}{a}\frac{2m}{\pi M c}\le e/2 .
+\]
+No lower bound on $c$ uniform in $L$ is needed.
+\item Set $t_0=\sqrt e$, $t_j=t_0 B^{-j}$ for $0\le j\le M$, and
+\[
+ \eta_0=1-\cos(t_{M-1}/2).
+\]
+These choices precede the choice of polynomial or dimension. The last increment uses $t_M$, and the last candidate scale comes from $t_{M-1}$.
+\end{enumerate}
+
+Now fix $P$ nonconstant. For each fixed pair of projection vectors the product polynomial defining $g_v$ has degree at most $2m$. By Lemma~1.5, $0\le S(s)\le 2m/\pi$ for $0<s\le1$, including identically zero products. Every increment $S(t_{j+1})-S(t_j)$ is nonnegative by Lemma~4.5, and
+\[
+ \sum_{j=0}^{M-1}\big(S(t_{j+1})-S(t_j)\big)
+ =S(t_M)-S(t_0)\le 2m/\pi .
+\]
+Some $0\le j<M$ therefore has increment at most $2m/(\pi M)$. Apply (4.2) at $t=t_j$ and choose $\eta=1-\cos(t_j/2)$. Then $\arccos(1-\eta)=t_j/2$ and
+\[
+ a\,t_j\le\sqrt\eta=\sqrt2\sin(t_j/4)\le t_j/(2\sqrt2)
+\]
+by $2x/\pi\le\sin x\le x$ on $[0,\pi/2]$. Hence $0<\eta_0\le\eta\le e/8\le e$, and
+\[
+ \frac{\Pr_z\{P_z\text{ is not }\delta\text{-planar}\}}{\sqrt\eta}
+ \le\frac{K}{a}\left(\frac{2m}{L}C_{m,\delta}
+ +\frac{2m}{\pi M c}\right)\le e .
+\]
+This is the required dimension-independent conclusion.
+\end{proof}

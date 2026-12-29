@@ -1,0 +1,125 @@
+\section{Elementary estimates}\label{sec:1}
+
+\begin{lemma}[Coefficients and restrictions]\label{lem:1.1}
+Every polynomial $q$ on $m$ signs has the expansion
+$q=\sum_{J\subseteq[m]}q_J x_J$, where $x_J=\prod_{i\in J}x_i$
+and $q_J=\E[q\,x_J]$. Let $D_iq$ be the coefficient of $x_i$ as a polynomial in that variable, and $I_i(q)=\|D_iq\|^2$. For degree at most $d$,
+\[
+ \|q\|^2=\sum_J q_J^2,\quad V(q)=\sum_{J\ne\varnothing}q_J^2,\quad
+ I_i(q)=\sum_{J\ni i}q_J^2,\qquad V(q)\le\sum_i I_i(q)\le dV(q).
+\]
+The norm, variance and influence identities also hold for the same multilinear polynomial evaluated at independent standard Gaussians. If $T$ is a fixed free set and $z$ assigns the other bits uniformly, denote the restriction by $q_{T,z}$. Then
+\[
+ \E_z V(q_{T,z})=\sum_{J:J\cap T\ne\varnothing}q_J^2,\qquad
+ \E_z I_i(q_{T,z})=I_i(q)\quad(i\in T).
+\]
+\end{lemma}
+\begin{proof}
+Distinct monomials have zero inner product because some coordinate occurs once. Each has squared norm one. On the cube their number equals the dimension of the function space, so expansion in this orthonormal basis gives the displayed coefficients. Differentiation removes $i$ from the monomials containing it, so each squared coefficient contributes $|J|$ times to the sum of influences. After fixing the complement of $T$, the coefficient at $B\subseteq T$ is $\sum_{J:J\cap T=B}q_J z_{J\setminus T}$. Orthogonality in $z$ gives the two expectations.
+\end{proof}
+
+We give the degree-bounded fourth-moment argument of Bonami and Beckner
+and the second-moment estimate of Paley and Zygmund in the forms we need.
+
+\begin{lemma}[Fourth moments and a lower tail estimate]\label{lem:1.2}
+For every polynomial $Q$ of total degree at most $D\ge0$ in finitely many independent signs, or in finitely many independent standard Gaussians,
+\[
+ \E Q^4\le 9^D(\E Q^2)^2.
+\]
+If $Q$ is multilinear and the independent inputs are a mixture of signs and standard Gaussians, the bound holds with $81^D$ in place of $9^D$.
+For every nonnegative $U$ with finite second moment and positive mean,
+\[
+ \Pr\{U\ge\tfrac12\E U\}\ge\frac{(\E U)^2}{4\E U^2}.
+\]
+\end{lemma}
+\begin{proof}
+For signs we prove $\|Q\|_4^2\le\sum_J3^{|J|}Q_J^2$ by induction on the dimension, with equality for a constant in dimension zero. Write $Q=A+x_m B$. Averaging in $x_m$ gives $A^4+6A^2B^2+B^4$. After expectation the mixed term is at most $6\|A\|_4^2\|B\|_4^2$ by Cauchy--Schwarz. The result is at most $(\|A\|_4^2+3\|B\|_4^2)^2$. The induction for $A,B$ proves the claim.
+
+For each Gaussian replace it by a disjoint sum of $N$ fresh signs divided by $\sqrt N$. For fixed $j$, the odd moments vanish. In moment $2j$ the terms with $j$ distinct indices each occurring twice contribute
+\[
+ \frac{(2j)!}{2^j j!}\frac{N(N-1)\cdots(N-j+1)}{N^j}.
+\]
+Every other nonzero term has at most $j-1$ indices, and their total is $O_j(1/N)$. The limiting moments are those of a Gaussian, by integration by parts using $\phi'(x)=-x\phi(x)$. Independence and finite expansion give convergence of the second and fourth moments of $Q$. Multilinearization after replacement preserves cube values and does not raise degree. Passing the sign bound to the limit proves the fourth-moment inequality.
+
+For the mixed case write $x$ for the signs and $g$ for the Gaussians.
+Apply the sign estimate with $g$ fixed. The triangle inequality in
+$L^2(g)$ followed by the Gaussian estimate gives
+\[
+ \E_{g,x} Q^4\le 9^D\|\E_x Q(x,g)^2\|_{2,g}^2,\qquad
+ \|\E_x Q(x,g)^2\|_{2,g}
+ \le \E_x\|Q(x,g)^2\|_{2,g}\le 3^D\E_{x,g} Q^2 .
+\]
+The factor is $9^D(3^D)^2=81^D$.
+
+For the lower tail, at least half the expectation comes from the stated event. Its contribution is bounded above by $(\E U^2)^{1/2}$ times the square root of its probability.
+\end{proof}
+
+\begin{lemma}[Interpolation on an arc]\label{lem:1.3}
+For an integer $m\ge0$ put $N=2m+1$. Let $B(u)=\sum_{k=-m}^m b_k e^{iku}$ with scalar or finite-dimensional vector coefficients. On any interval of length $0<t\le1$, for any $N$ points $u_j$ separated by at least $st$, $0<s\le1$,
+\[
+ \sup\|B\|\le N\left(\frac{\pi}{2s}\right)^{2m}\max_j\|B(u_j)\|.
+\]
+Consequently, if a measurable subset has length at least $pt$, $0<p\le1$, then its supremum is at least $c_m p^{2m}$ times the supremum on the interval, for a constant $c_m>0$ depending only on $m$.
+\end{lemma}
+\begin{proof}
+Multiply by $e^{imu}$ to get an ordinary polynomial in $e^{iu}$ of degree at most $2m$. In its Lagrange formula each numerator distance is at most $t$ and each denominator distance at least $2st/\pi$, since $|e^{iv}-1|=2|\sin(v/2)|$. The formula follows by subtracting the interpolation polynomial and counting its $N$ distinct zeros in each component. Taking norms gives the stated interpolation estimate. In the subset, successively choose points, removing a neighborhood of radius $pt/(3N)$ about each. Even after $N-1$ choices less than $pt$ has been removed. Apply the interpolation estimate with $s=p/(3N)$.
+\end{proof}
+
+For Gaussian small values, Carbery and Wright~\cite[Theorem~8]{CW} give
+the stronger exponent $1/D$. The interpolation estimate suffices here.
+
+\begin{lemma}[Gaussian small values]\label{lem:1.4}
+For every $D\ge1$, every nonzero polynomial $P$ of degree at most $D$ on any Gaussian space, and $u>0$,
+\[
+ \Pr\{|P(X)|\le u\|P\|\}\le C_D u^{1/(2D)}.
+\]
+In particular its zero set has Gaussian measure zero.
+\end{lemma}
+\begin{proof}
+Rescale to norm one, which is possible since a nonzero continuous polynomial is nonzero on an open set. For independent Gaussians $X,Y$ put $x_s=X\cos s+Y\sin s$. Shifting $s$ rotates the pair by an orthogonal matrix, preserving its joint density. By Lemma~1.2, $\Pr\{|P(Y)|\ge1/2\}\ge1/(4\cdot9^D)$. Thus the desired probability times this lower bound is at most the expected fraction of $s\in[0,2\pi]$ with $|P(x_s)|\le u$ and $|P(x_{s+\pi/2})|\ge1/2$.
+
+The trigonometric polynomial $P(x_s)$ has degree at most $D$. If the fraction is positive then its maximum absolute value over the circle is at least $1/2$. For clarity, on the whole circle a set of relative length $p>0$ with values at most $u$ has a subset of relative length at least $p$ on one of eight equal subintervals. Choose $2D+1$ nodes there as in Lemma~1.3. Interpolating to any point of the whole circle changes the numerator distance bound to $2$ and keeps the denominator at least $c_D p$. Hence $1/2\le C_D p^{-2D}u$. This bounds the fraction for every pair and proves the estimate. Let $u$ decrease to zero for the last assertion.
+\end{proof}
+
+\begin{lemma}[Rotation bound]\label{lem:1.5}
+Let $P$ be a real polynomial of degree at most $D$ in any dimension.
+For independent Gaussian vectors $X,Y$ write $x_s=X\cos s+Y\sin s$.
+For every $0\le\theta\le 2\pi$ the probability that
+$s\mapsto P(x_s)$ is not identically zero and has a zero in $[0,\theta]$
+is at most $D\theta/\pi$. Also
+\[
+ \Pr\{\sgn P(x_0)\ne\sgn P(x_\theta)\}\le D\theta/\pi .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $X,Y$ such that the restriction is not identically zero,
+multiplication by $e^{iDs}$ gives a nonzero polynomial of degree at most
+$2D$ in $e^{is}$. Thus there are at most $2D$ distinct zeros per period.
+A uniformly shifted closed arc of length $\theta$ contains each given
+zero with probability $\theta/(2\pi)$. A union bound and stationarity of
+the arc give the asserted probability bound. The event is measurable because
+having a zero on a compact arc is closed in the coefficients, by taking
+a convergent subsequence of zero locations, and identically zero
+restrictions form a closed set. Different signs at the endpoints rule
+out an identically zero restriction and require a zero on the closed arc.
+\end{proof}
+
+\begin{lemma}[Gaussian polynomial identities]\label{lem:1.6}
+Define real polynomials by $\mathrm{He}_0=1$ and
+$\mathrm{He}_{l+1}(x)=x\,\mathrm{He}_l(x)-\mathrm{He}_l'(x)$.
+For a multi-index $\nu$ use $\mathrm{He}_\nu(x)=\prod_i\mathrm{He}_{\nu_i}(x_i)$, $\nu!=\prod_i\nu_i!$ and $|\nu|=\sum_i\nu_i$. These are an orthogonal basis of Gaussian polynomials, with squared norms $\nu!$. For every polynomial $Q$ of degree at most $D$, let $Q_l$ be its part with $|\nu|=l$. Then
+\[
+ \E\|\nabla Q\|^2=\sum_l l\|Q_l\|^2,\qquad
+ \E_Y Q(\rho X+\sqrt{1-\rho^2}Y)=\sum_l \rho^l Q_l(X)\quad(0\le\rho\le1).
+\]
+\end{lemma}
+\begin{proof}
+Put $g_t(x)=\exp(tx-t^2/2)$. Since $\partial_t g_t=xg_t-\partial_x g_t$
+and $g_0=1$, the derivatives $\partial_t^l g_t|_{t=0}$ satisfy the
+defining recurrence with the same initial value. The Taylor series in $t$
+therefore gives
+\[
+ g_t(x)=\sum_{l\ge0}\mathrm{He}_l(x)t^l/l!.
+\]
+Completing the square gives $\E e^{tG}=e^{t^2/2}$ for a real Gaussian $G$. The expectation of the product of two generating functions at $G$ is $e^{ts}$. Comparing coefficients proves orthogonality and norms, and independence gives the multivariate result. The leading monomial of $\mathrm{He}_\nu$ is $x^\nu$ with coefficient one, so triangular elimination proves spanning. Differentiation in $x$ gives $\mathrm{He}_l'=l\mathrm{He}_{l-1}$, hence the gradient formula by orthogonality. Averaging a generating function over $Y$ replaces $t$ by $\rho t$ in the generating function at $X$. Multiplying over coordinates and comparing coefficients proves the second identity. Coefficients in these calculations can be taken by finitely many derivatives at zero, justified by Gaussian exponential moments.
+\end{proof}

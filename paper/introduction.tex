@@ -1,0 +1,90 @@
+\section*{Introduction}
+
+How many edges of a cube can a polynomial of given degree cut? Write
+$f(x)=\sgn p(x)$ for a real polynomial $p$ on $\{-1,1\}^n$, with sign $+1$ at zero.
+An edge is cut if its endpoint signs differ. For uniform $x$ and $x^{\oplus i}$ obtained
+by flipping bit $i$, the average sensitivity, or total influence, is
+\[
+ \AS(f)=\sum_{i=1}^n\Pr\{f(x)\ne f(x^{\oplus i})\}.
+\]
+Each cut edge contributes at both endpoints, so its weight in this sum is $2^{1-n}$.
+Let $M_{n,d}$ be the supremum of $\AS(\sgn p)$ over $\deg p\le d$.
+
+For $1\le d\le n$ take the $d$ most central boundaries between consecutive Hamming
+layers. A polynomial in Hamming weight with one simple root halfway across each
+boundary changes sign at exactly those boundaries. The resulting cost is
+\[
+ S_{n,d}=n\,2^{1-n}\sum_{j\in J_{n,d}}\binom{n-1}{j},\qquad
+ J_{n,d}=\{\lfloor(n-d)/2\rfloor,\ldots,\lfloor(n-d)/2\rfloor+d-1\}.
+\]
+Indeed the other $n-1$ bits must have exactly $j$ positive entries for the marked
+edge to cross boundary $j$. For fixed $d$, each of these $d$ boundaries contributes
+$(\sqrt{2/\pi}+o(1))\sqrt n$ (Lemma~8.3).
+
+O'Neil~\cite{ON} proved $M_{n,1}=S_{n,1}$.
+Gotsman and Linial~\cite[Section~5]{GL} conjectured that a symmetric
+threshold cutting the middle layers is extremal. We use the formulation
+$M_{n,d}=S_{n,d}$ in Chapman~\cite[Conjecture~1.1]{Chapman}.
+Chapman~\cite[Theorem~1.1]{Chapman} showed that $M_{n,d}>S_{n,d}$ for
+odd $n\ge5$ at $d=2$ and for $n\ge7$ when $3\le d\le n-3$.
+Independently, Kim, Maldonado and Wellens~\cite[Theorem~1.1]{KMW}
+gave quadratic examples at odd $n\ge5$ with ratio $1+1/(8n)+O(n^{-2})$
+to $S_{n,2}$. The excess is of lower order.
+Chapman~\cite[Conjecture~4.1]{Chapman} then conjectured that $M_{n,d}\le dS_{n,1}$.
+
+\begin{theorem}
+For each fixed integer $d\ge0$ put $c_d^*=d\sqrt{2/\pi}$. Then
+$\lim_{n\to\infty} M_{n,d}/\sqrt n=c_d^*$.
+Equivalently, for every $\eps>0$ and all sufficiently large $n$ in terms
+of $d,\eps$, every real polynomial $p$ in $n$ variables of total degree
+at most $d$ satisfies $\AS(\sgn p)\le(c_d^*+\eps)\sqrt n$, and some such
+$p$ satisfies $\AS(\sgn p)\ge(c_d^*-\eps)\sqrt n$.
+\end{theorem}
+
+The proof gives no effective rate, no sharp inequality at finite $n$, and no
+conclusion for growing $d$. Degree zero is immediate. Below, $d\ge1$ is fixed.
+
+\step{Related bounds}
+For quadratics whose nonzero cross terms form a graph of chromatic number $\chi$,
+Kim, Maldonado and Wellens~\cite[Corollary~2.10]{KMW} proved the upper bound
+$\sqrt{2/\pi}\sqrt{\chi n}+O(\chi)$. For $\chi\le4$ this already gives the
+required upper constant. The bound $\sqrt{\chi_f n}$ of Kim, Maldonado
+and Wellens~\cite[Theorem~1.2]{KMW} also gives it for fractional chromatic
+number $\chi_f\le8/\pi$. For even $n\ge4$, Wu and Peng~\cite{WP} give the
+exact symmetric bound for quadratic thresholds invariant under permutations
+of a block of $n-3$ coordinates.
+
+Kane~\cite[Theorems~1 and~2]{KaneG} proved the sharp Gaussian surface area bound
+$d/\sqrt{2\pi}$ and bounded the probability of a sign change between two
+Gaussian points at angle $\theta$ by $d\theta/\pi$ for $0\le\theta\le\pi/2$.
+Here the two arguments are $X$ and $X\cos\theta+Y\sin\theta$ with $X,Y$
+independent standard Gaussian vectors. Lemma~1.5 gives Kane's rotation proof.
+On the cube, Kane~\cite[Theorem~2]{KaneC} obtained the upper bound
+$\sqrt n(\log n)^{O_d(1)}$ for fixed degree.
+
+For the indicator of $p\ne0$, Grebennikov~\cite[Theorem~1.7]{Grebennikov}
+obtained the influence bound $(\sqrt{2\pi}+O(1/n))d\sqrt n$ for polynomials
+of degree at most $d$.
+
+\step{Input A (coarse sensitivity bound)}
+For every integer $d\ge1$ there is a finite $A_d$ such that
+\[
+ \AS(\sgn p)\le A_d\sqrt n
+\]
+for all $n\ge1$ and all multilinear real $p$ of degree at most $d$ on the uniform
+sign cube, with positive ties. This is the only specialized bound used as an
+external input. OpenAI~\cite[Theorem~1]{OAI} proved it with $A_d=8d$ in a
+preprint dated 25 September 2026. We use Nikita Lebedev's December 2026
+bound $A_d=5d/\sqrt{2\pi}$~\cite[Theorem~1.1, (1.2)]{Lebedev}.
+Both papers are unrefereed preprints. Either bound suffices. One may
+assume $1\le d\le n$ by replacing $d$ by $\min(d,n)$ after
+multilinearization. Lebedev's Apache-2.0 Lean development adapts work by
+Max Petersen~\cite{Petersen}, OpenAI and other contributors credited
+in the dependency notices. It supplies Input~A through
+\code{GradingGap.polynomial\_five}.
+
+Other estimates of the form $Cd\sqrt n$ include $C=3.83$~\cite{LADa}
+and then $C=8/\sqrt{2\pi}$~\cite{LAD} by Lagdive, Aglave and Damre,
+$C=1881/500$ in Xu's Lean development~\cite{Xu} of the argument
+in~\cite{LADa}, and $C=6/\sqrt{2\pi}$ by Niedbala Giraudin~\cite{NG},
+formalized by Petersen~\cite{Petersen}.

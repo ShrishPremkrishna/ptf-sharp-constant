@@ -1,0 +1,109 @@
+\section{Assembly and attainment}\label{sec:8}
+
+\begin{lemma}[Regular inputs]\label{lem:8.1}
+There is a constant $C_d$ such that for every $0<e<1/4$ there are
+$0<\tau<1$ and an integer $m_0\ge1$, depending only on $d,e$, with
+the following property. For every $m\ge m_0$ and every multilinear
+polynomial $p$ of degree at most $d$ on $m$ signs with $V(p)=1$
+and $\max_i I_i(p)\le\tau$,
+\[
+ \AS(\sgn p)\le (2d\phi_0+C_d e)\sqrt m .
+\]
+\end{lemma}
+\begin{proof}
+Take $K=1/e,\ \xi=e/K$, then $\beta$ as in Lemma~6.2 with $\alpha-1\le e$. Fix $\theta,\ell,\delta,\tau',t_0$ from that lemma, and use $\Phi=\Phi_{\theta,\ell}$. Obtain $\eta_0$ from Lemma~4.6 with $\delta/2,e$. For each $P$ select $\eta\in[\eta_0,e]$ with Gaussian nonplanar probability at most $e\sqrt\eta$ at tolerance $\delta/2$. The following choices are uniform over that interval.
+
+Use the finite list $k_j=2^jK$ for integers $j\ge0$ with $k_j<1/\eta_0$. Fix $a\in(0,1)$ with $C_d a^{1/(4d)}\le e\sqrt{\eta_0}$ for the small-norm bound of Lemma~7.3. Apply that lemma with ratio tests at $K$ and at each $2k_j$, and all other displayed parameters as chosen. Take $\tau\in(0,1)$ so small that the \emph{sum} of the $C_{\mathrm{test}}\sqrt\tau$ errors over these finitely many uses, together with $C_d\tau/(\tau'a)^2$, is at most $e\sqrt{\eta_0}$. All constants are fixed before choosing $\tau$. No dimension enters this choice.
+
+Write $t=|T|$ and $Y=\AS(\sgn q)/\sqrt t$ with value zero when $t=0$. Lemma~2.1 gives
+\[
+ \E Y=\eta\AS(\sgn p)\,
+ \E(1+\operatorname{Bin}(m-1,\eta))^{-1/2}.
+\]
+Convexity of $x^{-1/2}$ on $x>0$ gives a lower bound on the last expectation by $(1+(m-1)\eta)^{-1/2}$. It follows that
+\[
+ \frac{\AS(\sgn p)}{\sqrt m}
+ \le \left(1+\frac{1-\eta}{m\eta}\right)^{1/2}
+ \frac{\E Y}{\sqrt\eta}.
+\]
+The prefactor tends to one uniformly. This estimate does not require any independence between sensitivity and the slice size.
+
+We bound the contributions to $\E Y/\sqrt\eta$. Always $Y\le A_d$ by Input~A. Discard $\|q\|^2<a$ and $t<t_0$. The former costs at most $2A_d e$ by Lemma~7.3. For $m\eta_0\ge2t_0$, Chebyshev gives $\Pr(t<t_0)\le4/(m\eta)$, so the latter costs $o_{m\to\infty;d,e}(1)$.
+
+On the retained slices with ratio in $[k_j,2k_j)$, Lemma~2.2 gives $Y\le L_d k_j^{-2}$. Lemma~7.3 bounds their probability by $C_d k_j\sqrt\eta$ plus the assigned error. Their total cost is at most
+\[
+ C_d\sum_{j\ge0}(2^jK)^{-1}+L_d e\le C_d(K^{-1}+e).
+\]
+Remaining ratios at least $K$ start at a threshold at least $1/\eta_0$. They cost at most $L_d\eta_0^2/\sqrt{\eta_0}\le L_d e$, including constants with cost zero.
+
+For ratios below $K$ discard nonplanar slices at tolerance $\delta$ and those failing $\max I_i(q)\le\tau'\|q\|^2$. The choice of scale and Lemma~7.3 bound their combined cost by $2A_d e$. For each remaining slice we may ignore dummy variables and apply Lemma~6.2 on its $t$ free variables. Orthogonal padding by zero coefficients does not change the score because the polynomial only uses the free Gaussian arguments. Nonnegativity of the score and Lemma~7.3 bound the contribution by
+\[
+ \frac{2}{\sqrt\eta}\E[\one_{\|q\|^2\ge a}\Phi(q)]
+ +\frac{4\xi}{\sqrt\eta}\Pr(\|q\|^2\ge a,\ R(q)\le K)
+ \le 2\alpha d\phi_0+C_d(e+\xi K).
+\]
+Since $\xi K=e$, $K^{-1}=e$, and $\alpha\le1+e$, the estimates together
+give an upper bound $2d\phi_0+C'_d e+o_{m\to\infty;d,e}(1)$ on the
+normalized cost. Choose $m_0$ large enough that the uniform error
+is at most $e$, and take $C_d=C'_d+1$.
+\end{proof}
+
+\begin{lemma}[Upper bound for arbitrary inputs]\label{lem:8.2}
+For fixed $d\ge1$ and every $\eps>0$, for all sufficiently large $n$,
+every real polynomial $q$ of total degree at most $d$ on $n$ signs
+satisfies $\AS(\sgn q)\le (2d\phi_0+\eps)\sqrt n$.
+\end{lemma}
+\begin{proof}
+Fix $0<e<1/4$, take $\tau$ from Lemma~8.1 and set $K=1/e$.
+Obtain $L,p$ from Lemma~2.3, then choose an integer $N$ with
+$(1-p)^N\le e$. These choices are independent of $n$.
+
+For a good polynomial on $n$ signs with $R(q)\ge K$, Lemma~2.2
+bounds its cost by $L_d e^2\sqrt n$. For the other good polynomials,
+positive rescaling to variance one gives $\max_i I_i\le\tau$.
+Constants cost zero. Lemma~8.1 is uniform on the entire $n$-cube,
+including polynomials independent of some coordinates. For $n\ge m_0$ the bounds
+\[
+ G=(2d\phi_0+C_d e+L_de^2)\sqrt n,\qquad A=A_d\sqrt n
+\]
+are therefore admissible in Lemma~2.3, the latter by Input~A.
+Multilinearization preserves every sign. Divide the recurrence by
+$\sqrt n$ and take the supremum to obtain
+\[
+ \frac{M_{n,d}}{\sqrt n}
+ \le \frac{NL}{\sqrt n}+2d\phi_0+(C_d+A_d)e+L_de^2 .
+\]
+The limsup is at most $2d\phi_0+(C_d+A_d)e+L_de^2$ for each $e$.
+Letting $e$ tend to zero gives the claimed eventual bound.
+\end{proof}
+
+\begin{lemma}[Symmetric examples]\label{lem:8.3}
+For every fixed $d\ge1$ and every $\eps>0$, for all sufficiently large
+$n$ there is a real polynomial $p_n$ of degree at most $d$ on $n$ signs
+with $\AS(\sgn p_n)\ge(2d\phi_0-\eps)\sqrt n$.
+\end{lemma}
+\begin{proof}
+For $n\ge d$ let $J_n$ consist of $d$ consecutive integers starting at $\lfloor(n-d)/2\rfloor$. Let $H(x)=(n+\sum_i x_i)/2$ count the positive bits and take
+\[
+ p(x)=\prod_{j\in J_n}(H(x)-j-1/2).
+\]
+Its sign changes precisely across the indicated consecutive layer boundaries. A given flip changes the sign when the remaining $n-1$ bits have a number of positive entries in $J_n$. Therefore
+\[
+ \AS(\sgn p)=n\sum_{j\in J_n} 2^{1-n}\binom{n-1}{j}.
+\]
+For completeness, put $I_k=\int_0^{\pi/2}\cos^k x\,dx$. Integration by parts gives $I_k=(k-1)I_{k-2}/k$ for $k\ge2$, with $I_0=\pi/2,\ I_1=1$. Hence for $b_l=4^{-l}\binom{2l}{l}$,
+\[
+ I_{2l}=(\pi/2)b_l,\qquad I_{2l+1}=1/((2l+1)b_l).
+\]
+Since $I_{2l+2}\le I_{2l+1}\le I_{2l}$ and $I_{2l+2}/I_{2l}\to1$, we get $b_l\sim1/\sqrt{\pi l}$. For $2l+1$ trials the central probability is $(2l+1)b_l/(2l+2)$. In either parity each fixed bounded shift from the center has the same asymptotic probability, because adjacent binomial coefficients at index $j$ have ratio $(n-1-j)/(j+1)\to1$ there. Each of the $d$ terms is thus $(\sqrt{2/\pi}+o_d(1))/\sqrt n$. This proves the witness assertion.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+For $d=0$ every threshold is constant and $M_{n,0}=0$.
+Let $d\ge1$. Lemma~8.2 gives the eventual upper
+bound, uniformly in the polynomial. For $n\ge1$ this and Lemma~8.3 squeeze
+$M_{n,d}/\sqrt n$ to the stated limit. Conversely, the limit with tolerance
+$\eps/2$ gives the upper bound and places the supremum strictly above
+$(c_d^*-\eps)\sqrt n$. The set of costs is nonempty and bounded by $n$,
+so the defining property of the supremum gives a witness.
+\end{proof}

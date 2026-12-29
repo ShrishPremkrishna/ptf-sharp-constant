@@ -1,0 +1,78 @@
+\section{Comparing restrictions with Gaussian slices}\label{sec:7}
+
+In this section $p$ is multilinear of degree at most $d$, $V(p)=1$ and $\max_i I_i(p)\le\tau$ with $0<\tau\le1$. Write $P$ for its Gaussian evaluation. Fix $0<\eta<1$. Let $q=p_{T,z}$ denote the Boolean restriction with independent retention probability $\eta$, and $Q=P_g$ the Gaussian slice at the same scale with Gaussian center $g$. We view both as random multilinear coefficient vectors on the original $n$ coordinates, setting coefficients involving missing variables equal to zero. This does not change the sign cost on the free variables. It adds zero rows and columns to $\Gamma$. Norms on this coefficient space agree with both evaluation norms by Lemma~1.1.
+
+\setcounter{lemma}{2}
+\begin{lemma}[Bounds for discarded slices and the score]\label{lem:7.3}
+Fix $0<a<1$, $k,K\ge1$, $0<\delta<1$, $\tau'>0$ and
+$\Phi=\Phi_{\theta,\ell}$ as in Section~5. Under the hypotheses above
+the following hold uniformly in $\eta\in(0,1)$ and the dimension.
+Each $C_{\mathrm{test}}$ depends only on $d,a$ and the parameters
+of the corresponding test.
+\[
+ \begin{aligned}
+ \Pr(\|q\|^2<a)&\le C_d a^{1/(4d)}+C_{\mathrm{test}}\sqrt\tau,\\
+ \Pr(\|q\|^2\ge a,\ R(q)\le k)&\le C_d k\sqrt\eta+C_{\mathrm{test}}\sqrt\tau,\\
+ \Pr(\|q\|^2\ge a,\ R(q)\le K,\ q\text{ not }\delta\text{-planar})
+ &\le \Pr(Q\text{ not }(\delta/2)\text{-planar})+C_{\mathrm{test}}\sqrt\tau,\\
+ \Pr(\|q\|^2\ge a,\ \max I_i(q)>\tau'\|q\|^2)
+ &\le C_d\tau/(\tau'a)^2,\\
+ \E[\one_{\|q\|^2\ge a}\Phi(q)]
+ &\le \alpha d\phi_0\sqrt\eta+C_{\mathrm{test}}\sqrt\tau.
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+\emph{Comparing coefficient vectors.}
+We will use four bounded tests on the space of multilinear coefficient
+vectors. For each, we will check invariance under reflecting any argument
+coordinate, and $C^3$ regularity with the third differential bounded
+in operator norm by $L$ independently of dimension. Write $F$ for the
+test under consideration.
+
+Write the substitution in coordinate $i$ as $A_i+B_i y_i$. On the Boolean side take $(A_i,B_i)$ equal to $(z_i,0)$ with probability $1-\eta$ and $(0,\sigma_i)$ with probability $\eta$, where $z_i,\sigma_i$ are independent signs. On the Gaussian side take $(\sqrt{1-\eta}\,g_i,\sqrt\eta\,\sigma_i)$. The introduced signs on the free variables preserve the test by reflection invariance. Blocks are independent over $i$. Both laws are centered with covariance $\operatorname{diag}(1-\eta,\eta)$ and with fourth moments of the Euclidean norm bounded by an absolute constant.
+
+Replace blocks one at a time. With other blocks fixed the coefficient vector has the form $U+A_i H+B_i y_i H$, where $H$ is $D_i p$ with the other substitutions and is independent of the current block. The two vectors $H,y_iH$ are orthogonal with equal norm. Taylor expansion around $U$ to order two has the same conditional expected terms under the two laws by matching moments. Its remainder is bounded by $L(A_i^2+B_i^2)^{3/2}\|H\|^3/6$, by applying one-variable Taylor expansion on the increment line.
+
+For the fourth moment of $\|H\|$, evaluate the remaining $y$ at fresh independent Gaussians. By Lemma~1.1 and Jensen, $\|H\|^4\le\E_y H(y)^4$ conditional on the blocks. Average over the other blocks with Boolean retention masks fixed. Each argument in $D_i p$ is now either a sign or a standard Gaussian. For Gaussian blocks this uses that a reflected fresh Gaussian is still Gaussian and the two independent Gaussian parts have variances summing to one. All arguments are independent across coordinates. The squared norm of $D_i p$ in this mixture is $I_i(p)$ because
+each pair of distinct multilinear monomials has zero inner product
+and each monomial has squared norm one, by independence and the two
+matched moments. The mixed case of Lemma~1.2 gives
+$\E\|H\|^4\le81^{d-1}I_i(p)^2$ after averaging. By Hölder the third moment is at most $C_d I_i(p)^{3/2}$. The block norms have bounded third moment and are independent of $H$.
+Thus the difference of expectations of this test is at most
+$C_d L\sqrt\tau$, since $\sum_i I_i(p)^{3/2}\le\sqrt\tau\sum_i I_i(p)\le d\sqrt\tau$.
+
+To estimate the influence error, on keeping $i$, $I_i(q)$ is the conditional expectation of $(D_i p)^2$ over the free bits. On deleting $i$ it is zero. Jensen and Lemma~1.2 give $\E I_i(q)^2\le 9^{d-1} I_i(p)^2$. Summing and using $\max I_i(p)\le\tau$ gives $\E\sum_i I_i(q)^2\le C_d\tau$.
+
+\emph{Constructing the tests.}
+For a coefficient vector $x$ use the following four nonnegative tests.
+In the list the functions numbered 1--3 take values at most one.
+\begin{enumerate}
+\item $F_0=1$ on $\|x\|^2\le a$ and $F_0=0$ on $\|x\|^2\ge2a$.
+\item $F_k=1$ on $\|x\|^2\ge a,\ R(x)\le k$ and $F_k=0$ unless $R(x)\le 2k$.
+\item $F_{\mathrm{np}}=1$ on $\|x\|^2\ge a,\ R(x)\le K$ when $x$ is not $\delta$-planar, and $F_{\mathrm{np}}=0$ unless $x$ is not $(\delta/2)$-planar.
+\item $F_\Phi=\Phi$ on $\|x\|^2\ge a$ and $F_\Phi\le\Phi$ everywhere.
+\end{enumerate}
+
+They are invariant under coordinate reflections. Their third differential norms are bounded by constants depending only on $d,a$ and the displayed parameters used in each test.
+For $l<r$ write $J_{l,r}(s)=J((s-l)/(r-l))$. Put $u=\|x\|^2$, $\chi=J_{a/2,a}(u)$, $F_0=1-J_{a,2a}(u)$. For $u>0$ use the unit vector $z=x/\sqrt u$ in coefficient space, and let $b(z)=V(z)=1-M(z)^2$. With $r_k=1/(1+k^2)$ define
+\[
+ F_k(x)=\chi J_{r_{2k},r_k}(b(z)),\qquad
+ F_\Phi(x)=\chi\Phi(z).
+\]
+For $T(z)=\tr\Gamma(z)>0$ write $B(z)=\tr(\Gamma(z)^2)/T(z)^2$. Use
+\[
+ F_{\mathrm{np}}(x)=
+ \chi J_{r_{2K},r_K}(b(z))
+ \big(1-J_{1-\delta,1-\delta/2}(B(z))\big).
+\]
+Set all products with zero cutoff equal to zero without evaluating undefined factors. For $x\ne0$ the condition $R(x)\le k$ is exactly $b(z)\ge r_k$. Also $T(z)\ge b(z)$ by Lemma~1.1. This proves the event comparisons and gives a neighborhood of $T=0$ where the last product vanishes. A reflection conjugates the gradient matrix by a diagonal sign matrix and preserves the mean and norm. In $\Phi$ reflect the corresponding coordinates of $w_1,w_2,w'$ together. The joint Gaussian law is preserved, proving invariance.
+
+Here are explicit derivative controls. For $u$ the norms of $Du$ and $D^2u$ are $2\sqrt u,2$ and the third is zero. The chain rule on the transition regions of the scalar cutoffs therefore gives bounds depending only on $a$ there, and all positive-order cutoff derivatives vanish off these regions. For normalization, the derivatives of $u^{-1/2}$ as a scalar function through order three have magnitudes $c_j u^{-1/2-j}$. Combining with the derivatives of $u$ just given and the linear factor $x$ shows the $j$th differential of $x/\|x\|$ has norm at most $C_j u^{-j/2}$ for $1\le j\le3$. Indeed a term with $p$ copies of $Du$ and $q$ copies of $D^2u$ has power $u^{-(1+p+2q)/2}$ before the linear factor, with $p+2q$ its derivative order. If a derivative hits $x$ the linear factor is removed and the order increases by one. Only $u\ge a/2$ is used.
+
+The linear mean functional has norm one. The bilinear form $(z_1,z_2)\mapsto\E\nabla z_1\nabla z_2^{\mathsf T}$ has matrix norm at most $d\|z_1\|\|z_2\|$ in the Frobenius norm (the square root of the sum of squared entries), by Cauchy--Schwarz over the Gaussian argument and Lemma~1.6. Its trace obeys the same bound by Cauchy--Schwarz for the gradient dot product. Thus $T$ and $\tr(\Gamma^2)$ are the diagonal evaluations of a bounded bilinear and a bounded four-linear form with bounds $d,d^2$. The latter uses the Frobenius inner product of two Gram matrices. The $j$th derivative of a degree-$m$ polynomial obtained by taking the diagonal of an $m$-linear expression, evaluated at a unit vector, is bounded in operator norm by $m!/(m-j)!$ times the multilinear bound for $j\le m$, by inserting directions in distinct slots, and vanishes for $j>m$. On the support of the variance cutoff $T\ge r_{2K}$, so differentiating $T^{-2}$ up to three times has bounded scalar factors there. This gives all required derivative bounds for tests 1--3 by the product and chain rules, with smooth extensions across the zero regions because $J$ is smooth and constant beyond its transition interval.
+
+For the last function evaluate the unnormalized expectation of $\psi_\ell(Q_z(w_1,w'),Q_z(w_2,w'))/(\theta c_*)$ at the unit vector $z$. Each endpoint evaluation is linear in the coefficient vector. On a direction $H$ its fourth moment is bounded by $9^d(1+2\beta^2)^{2d}\|H\|^4$ by Lemmas~1.2 and 5.1. A derivative of order $j\le3$ under the expectation is a sum of at most $2^j$ products of a bounded derivative of $\psi_\ell$ and $j$ such evaluations on the given directions. Hölder bounds the expectation by $C_{d,\beta,\theta,\ell}$ times the product of direction norms. For each finite dimension differentiation under the integral is justified by these integrable products with globally bounded derivatives of the scalar test, using difference quotients and dominated convergence. The zeroth order is at most $1/(\theta c_*)$. Composition with the normalization and multiplication by $\chi$ finish the proof.
+
+\emph{Applying the comparison.} Use the four tests just constructed. On the Gaussian side $\|P_g\|^2$ is a polynomial in $g$ of degree at most $2d$. Its mean is $\E P^2=1+M(p)^2\ge1$ by Lemma~1.1 and the marginal law of the slice argument. Its norm is therefore at least one. Lemma~1.4 bounds the probability of a value at most $2a$ by $C_d a^{1/(4d)}$. This proves the small-norm estimate. The second uses Lemma~4.1 with $2k$, the third uses the support of $F_{\mathrm{np}}$, and the fifth uses nonnegativity and Lemma~5.2. For the fourth assertion the event forces $\sum I_i(q)^2>(\tau'a)^2$, so apply Markov to $\sum_i I_i(q)^2$ using its expectation bound above. All smooth comparison errors are uniform by the preceding derivative estimates.
+\end{proof}

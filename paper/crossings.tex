@@ -1,0 +1,95 @@
+\section{A Gaussian comparison that counts multiplicities}\label{sec:5}
+
+Take $0<\beta\le1$, $\alpha=\sqrt{1+\beta^2}>0$. For a real polynomial $q$ of degree at most $d$ define
+\[
+ Q_q(w,w')=\Re q(\alpha w+i\beta w'),
+\]
+where $i^2=-1$. All norms of $q$ in this section are Gaussian norms. Put $w_1=X,\ w_2=X\cos\theta+Y\sin\theta$ with $X,Y,w'$ independent Gaussians. Use the \emph{same} $w'$ in both evaluations. For $0<\theta\le1$ set
+\[
+ R_\theta^*(q)=
+ \frac{\Pr\{Q_q(w_1,w')Q_q(w_2,w')<0\}}{\theta c_*}.
+\]
+The notation $R_\theta^*$ is a crossing rate, distinct from the mean-to-sd ratio $R$. For $\ell>0$ put
+\[
+ \psi_\ell(u,v)=J(u/\ell)J(-v/\ell)+J(-u/\ell)J(v/\ell),\qquad
+ \Phi_{\theta,\ell}(q)=
+ \frac{\E\psi_\ell(Q_q(w_1,w')/\|q\|,Q_q(w_2,w')/\|q\|)}{\theta c_*}
+\]
+for $q\ne0$, with $\Phi_{\theta,\ell}(0)=0$. The fixed $\beta$ is implicit. Both scores are unchanged by positive rescaling of $q$.
+
+\begin{lemma}[Substitution and smoothing]\label{lem:5.1}
+For every dimension and polynomial as above,
+\[
+ \|q\|^2\le\E Q_q^2\le(1+2\beta^2)^d\|q\|^2,\qquad
+ 0\le R_\theta^*(q)-\Phi_{\theta,\ell}(q)
+ \le C_d\ell^{1/(2d)}/\theta .
+\]
+Also $R_{\theta/2}^*(q)\ge R_\theta^*(q)$.
+\end{lemma}
+\begin{proof}
+Write $\zeta=\alpha w+i\beta w'$. The one-coordinate Hermite generating function at $\zeta$ has conditional expectation over $w'$ equal to $\exp(\alpha t w-\alpha^2t^2/2)$. Thus $\E_{w'} Q_q=\sum_l\alpha^l q_l(w)$ by Lemma~1.6, proving the lower bound by Jensen. The expectation of the product of the generating functions at $\zeta$ and $\bar\zeta$ with real parameters $t,s$ is
+\[
+ \exp\big((\alpha^2(t+s)^2-\beta^2(t-s)^2-t^2-s^2)/2\big)
+ =\exp((1+2\beta^2)ts).
+\]
+Here the Gaussian characteristic function follows by differentiating its integral and integrating by parts, giving derivative $-t$ times the function and value one at zero. Coefficient comparison in independent coordinates gives $\E|q(\zeta)|^2=\sum_l(1+2\beta^2)^l\|q_l\|^2$. Taking real parts can only reduce this norm.
+
+The minorant is between zero and the indicator of strict opposite signs. It equals that indicator when both absolute arguments are at least $\ell$. For nonzero $q$, Lemma~1.4 applied to $Q_q$ and the lower norm bound control each exceptional probability by $C_d\ell^{1/(2d)}$. In particular ties have probability zero at each of the two points and at their arc midpoint. Opposite endpoint signs therefore force a disagreement on at least one half-arc. Stationarity on the arc with $w'$ held fixed proves the monotonicity after division by the angle. For $q=0$ all assertions are direct.
+\end{proof}
+
+\begin{lemma}[Average score of Gaussian slices]\label{lem:5.2}
+For every real $P$ of degree at most $d$, $0<\eta<1$, and every choice of the score parameters,
+\[
+ \E_z\Phi_{\theta,\ell}(P_z)\le \alpha d\phi_0\sqrt\eta .
+\]
+\end{lemma}
+\begin{proof}
+Fix $w'$ and write
+\[
+ c=\sqrt{1+\eta\beta^2},\qquad a_1=\sqrt{1-\eta}/c,\qquad
+ b_1=\alpha\sqrt\eta/c,\qquad H(y)=\Re P(c y+i\beta\sqrt\eta\,w').
+\]
+Then $a_1^2+b_1^2=1$ and $Q_{P_z}(w,w')=H(a_1z+b_1w)$. The two arguments of $H$ are standard Gaussians with correlation $1-b_1^2(1-\cos\theta)$ in each coordinate and independent coordinate pairs. Their angle is
+\[
+ u=2\arcsin(b_1\sin(\theta/2))\le b_1\theta
+\]
+by convexity of arcsine on $[0,1]$ and its zero value at zero. Lemma~1.5 bounds the strict opposite-sign probability by $db_1\theta/\pi$, even if $H$ is constant. Normalization by a positive slice norm does not affect that event. Average in $w'$ and divide by $\theta c_*$. Since $1/(\pi c_*)=\phi_0$ and $b_1\le\alpha\sqrt\eta$, the claimed estimate follows.
+\end{proof}
+
+\begin{lemma}[Real roots after displacement]\label{lem:5.3}
+For any nonzero real univariate polynomial $H$ let $Z(H)$ be the sum of $\phi(x)$ over its \emph{distinct sign-changing real zeros}. For every nonzero real $h$ of degree at most $d$ and $0<\beta\le1$,
+\[
+ \E_y Z(\Re h(\alpha x+i\beta y))\ge N(h)-C_d\sqrt\beta ,
+\]
+where $x$ is the polynomial variable and $y$ is a one-dimensional Gaussian.
+\end{lemma}
+\begin{proof}
+The assertion for constants is immediate. Set $R_0=\sqrt\beta$ and form the union of closed intervals of radius $R_0$ centered at the real parts of \emph{all} complex roots of $h$. Each connected component $[a,b]$ has length at most $2dR_0$. Each endpoint is at distance at least $R_0$ from every root's real part. Consider $s=\beta|y|$ with $0<s\le R_0/(100d)$, excluding the finitely many imaginary heights of the roots. Real coefficients allow the use of $|y|$. By Chebyshev the discarded probability is at most $10^4d^2\beta$, since the excluded heights have probability zero.
+
+On a component containing $j$ real roots counted with multiplicity, follow a continuous argument of $h(u+is)$ from $u=a$ to $b$. Such an argument is obtained by adding the arguments of the individual linear factors, each moving on a horizontal line off zero, and the fixed argument of the leading coefficient. Each real factor with root in the component contributes a change at most $-\pi+2s/R_0$. Other real factors have nonpositive change. For a conjugate pair $v\pm i\omega$, $\omega>0$, if $s>\omega$ both arguments decrease. If $s<\omega$, their product is
+\[
+ (u-v)^2+\omega^2-s^2+2is(u-v)
+\]
+with positive real part throughout. At the two endpoints its argument in $(-\pi/2,\pi/2)$ has magnitude at most $2s/R_0$. Hence this pair contributes a change at most $4s/R_0$. The total change is at most $-j\pi+2d s/R_0$.
+
+At either endpoint the argument lies within $ds/R_0$ of a multiple of $\pi$. Indeed at height zero the value is real and nonzero, and each factor's argument changes by at most $s/R_0$ along the vertical segment, since its horizontal distance from zero is at least $R_0$. Let the nearest endpoint multiples along the continuous argument be $k_a\pi,k_b\pi$. Then $(k_a-k_b)\pi\ge j\pi-4ds/R_0$, so $k_a-k_b\ge j$. The real part at each endpoint has the sign of the cosine of its nearest multiple. By continuity, between the endpoints one can visit the intervening multiples in decreasing order. After each chosen point take the least subsequent parameter at which the next multiple is reached. It exists by continuity and compactness of the remaining closed interval. Together with the endpoints these give alternating nonzero real signs. Each intervening open interval must contain a sign-changing zero, since a nonzero polynomial has only finitely many zeros. Thus the component supplies at least $j$ distinct sign-changing zeros in $x\in(a/\alpha,b/\alpha)$. This counts the whole component once, even if several different real roots have coalescing neighborhoods.
+
+Match $j$ such points with the $j$ real roots in the component, including repetitions. For a matched $x,r$, $|x-r/\alpha|\le2dR_0$. The density has bounded derivative and
+\[
+ |\phi(r/\alpha)-\phi(r)|\le(\sup_z z^2\phi(z))\log\alpha
+\]
+by differentiating $\phi(r e^{-u})$. The loss per root is therefore at most $C_d\sqrt\beta$, uniformly in its location. Distinct components give disjoint sets of points. The shifted real polynomial is nonzero for every $y$, since its leading coefficient is that of $h$ times $\alpha^{\deg h}$. On the exceptional event use $Z\ge0$ and $N(h)\le d\phi_0$. Averaging proves the bound.
+\end{proof}
+
+\begin{lemma}[Infinitesimal crossing rate on a line]\label{lem:5.4}
+For every fixed $\beta$ as above and nonzero univariate $h$ of degree at most $d$,
+\[
+ \lim_{\theta\downarrow0}R_\theta^*(h)=\E_y Z(\Re h(\alpha x+i\beta y)).
+\]
+The same formula holds for $h(\langle a,w\rangle)$ in any dimension and any unit direction $a$.
+\end{lemma}
+\begin{proof}
+Fix $y$ and call the resulting real polynomial $H$. For scalar Gaussians $X_1,X_2$ at angle $\theta$, their midpoint and difference are independent centered Gaussians of respective sd $\cos(\theta/2)$ and $2\sin(\theta/2)$, as follows from their covariance matrix. A real root $r$ lies between them exactly when the midpoint lies within half their absolute difference of $r$, apart from null endpoints. Conditional on the difference $2\sin(\theta/2)G$, the crossing probability is the integral of the midpoint density on this interval. Divided by $\theta$ this tends to $|G|\phi(r)$ and is bounded by $2\phi_0|G|$ for $0<\theta\le1$. Integrating gives limit $c_*\phi(r)$ since $\E|G|=2\phi_0$.
+
+If there are at least two distinct sign-changing roots, crossing two requires a difference at least their minimum positive separation. Its probability is $O_H(\theta^2)$ by the second moment. Thus the probability of opposite signs, which is the probability of crossing an odd number of sign-changing roots, differs from the sum of the single-root probabilities by $o_H(\theta)$. For zero or one sign-changing root the equality is exact. Conditional on $y$, Lemma~1.5 bounds the opposite-sign probability divided by $\theta c_*$ by $d/(\pi c_*)$ uniformly in $\theta$. The pointwise limit $Z(H)$ is measurable as a limit of these conditional rates along a sequence of angles. Dominated convergence proves the formula. The evaluations on a unit direction have the same joint law as the scalar evaluations by orthogonal invariance.
+\end{proof}

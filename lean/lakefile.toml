@@ -1,0 +1,12 @@
+name = "sharp"
+version = "0.1.0"
+defaultTargets = ["Sharp"]
+
+[[require]]
+name = "average_sensitivity"
+git = "https://github.com/NLebedev/ptf-sensitivity.git"
+rev = "a03d2eb2a3ac7976c3a63b5fe6e71f836c98d074"
+
+[[lean_lib]]
+name = "Sharp"
+moreLeanArgs = ["-M", "5000", "-j1"]
